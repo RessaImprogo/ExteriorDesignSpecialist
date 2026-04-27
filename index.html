@@ -3,723 +3,529 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDS — Interview Script</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Exterior Design Specialist — Interview Script</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0C0B09; --surface:#141210; --surface2:#1C1A16; --surface3:#252219;
-  --ink:#EDE8DF; --ink2:#AFA9A0; --ink3:#6B6660;
-  --gold:#C9A05A; --gold-bg:rgba(201,160,90,0.08); --gold-border:rgba(201,160,90,0.2);
-  --green:#5B9E74; --green-bg:rgba(91,158,116,0.09); --green-border:rgba(91,158,116,0.22);
-  --red:#C0564A; --red-bg:rgba(192,86,74,0.09); --red-border:rgba(192,86,74,0.22);
-  --amber:#C4891C; --amber-bg:rgba(196,137,28,0.09); --amber-border:rgba(196,137,28,0.22);
-  --sky:#4A82B4; --sky-bg:rgba(74,130,180,0.09); --sky-border:rgba(74,130,180,0.22);
-  --violet:#7A60AE; --violet-bg:rgba(122,96,174,0.09); --violet-border:rgba(122,96,174,0.22);
-  --border:#272420; --r:8px;
+:root{
+  --bg:#F7F4EE;--surface:#FFFFFF;--surface2:#F0EDE6;--surface3:#EAE6DF;
+  --ink:#1A1916;--ink2:#4A4640;--ink3:#8A857C;
+  --accent:#C4531A;--accent2:#E8794A;
+  --green:#1F7A4A;--green-bg:#EAF4EE;--green-border:rgba(31,122,74,.2);
+  --red:#B03A2A;--red-bg:#FDEAEA;--red-border:rgba(176,58,42,.2);
+  --amber:#9A6010;--amber-bg:#FEF3E2;--amber-border:rgba(154,96,16,.22);
+  --purple:#5B3B9E;--purple-bg:#F0ECFC;--purple-border:rgba(91,59,158,.2);
+  --blue:#2A5F95;--blue-bg:#EAF2FC;--blue-border:rgba(42,95,149,.2);
+  --gold:#9B6E20;--gold-bg:rgba(155,110,32,.07);--gold-border:rgba(155,110,32,.22);
+  --border:#DDD8D0;--border2:#E8E4DF;
+  --shadow:0 1px 3px rgba(28,25,23,.06);
+  --shadow-md:0 4px 12px rgba(28,25,23,.07);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:13.5px;line-height:1.7;display:flex;flex-direction:column}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.6}
+.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
 
-/* TOP BAR */
-.topbar{position:fixed;top:0;left:0;right:0;height:54px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.75rem;gap:1rem;z-index:100}
-.topbar-logo{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);letter-spacing:.02em}
-.topbar-sep{width:1px;height:18px;background:var(--border)}
-.topbar-role{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3)}
-.topbar-names{margin-left:auto;display:flex;align-items:center;gap:.5rem}
-.name-chip{font-size:11.5px;color:var(--ink2);background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:.2rem .65rem}
-.name-chip span{color:var(--gold);font-weight:500}
-.cheat-toggle-btn{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:.25rem .75rem;cursor:pointer;transition:all .15s;white-space:nowrap}
-.cheat-toggle-btn:hover{border-color:var(--gold);color:var(--gold)}
-.cheat-toggle-btn.on{background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold)}
+/* SIDEBAR */
+.sidebar{background:var(--ink);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:1.75rem 1.25rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+.sb-logo{font-family:'DM Serif Display',serif;font-size:17px;color:#fff;line-height:1.2;margin-bottom:3px}
+.sb-role{font-size:10px;color:#6E6A62;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.75rem}
+.sb-section{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#6E6A62;margin-bottom:5px;margin-top:1.1rem}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:6px;cursor:pointer;font-size:12px;color:#B8B3A8;transition:all .15s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-item.active{background:rgba(196,83,26,.25);color:#E8794A;border:1px solid rgba(196,83,26,.3)}
+.sb-dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0;opacity:.5}
+.sb-item.active .sb-dot{opacity:1}
+.sb-num{font-size:9px;opacity:.35;margin-left:auto;flex-shrink:0}
+.sb-footer{margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.08)}
+.score-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 13px}
+.score-pill-label{color:#6E6A62;font-size:9px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.score-pill-val{font-size:19px;font-family:'DM Serif Display',serif;color:#fff}
+.score-track{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:7px;overflow:hidden}
+.score-fill{height:100%;border-radius:2px;background:var(--accent2);transition:width .4s}
 
-/* PROGRESS */
-.progress-wrap{position:fixed;top:54px;left:0;right:0;height:3px;background:var(--border);z-index:99}
-.progress-fill{height:100%;background:var(--gold);transition:width .4s cubic-bezier(.4,0,.2,1)}
+/* MAIN */
+.main{padding:2.5rem 3rem;max-width:860px}
 
-/* STEP PILLS */
-.step-nav{position:fixed;top:57px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.75rem;height:42px;gap:.3rem;overflow-x:auto;z-index:98;scrollbar-width:none}
-.step-nav::-webkit-scrollbar{display:none}
-.step-pip{display:flex;align-items:center;gap:.3rem;padding:.22rem .65rem;border-radius:5px;font-size:10.5px;color:var(--ink3);cursor:pointer;white-space:nowrap;border:1px solid transparent;transition:all .15s;flex-shrink:0;background:none}
-.step-pip:hover{color:var(--ink2)}
-.step-pip.active{color:var(--gold);border-color:var(--gold-border);background:var(--gold-bg)}
-.step-pip.done{color:var(--green)}
-.step-pip.done::before{content:'✓';font-size:9px;margin-right:.2rem}
-.step-num{width:16px;height:16px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:8.5px;flex-shrink:0}
-.step-pip.done .step-num{display:none}
+/* SECTION CARD */
+.sec-card{background:var(--surface);border-radius:14px;border:1px solid var(--border);margin-bottom:1.5rem;overflow:hidden;display:none}
+.sec-card.visible{display:block}
+.sec-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;gap:12px}
+.sec-num{width:26px;height:26px;border-radius:50%;background:rgba(196,83,26,.12);border:1px solid rgba(196,83,26,.25);color:var(--accent);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-title{font-family:'DM Serif Display',serif;font-size:19px;color:var(--ink)}
+.sec-goal{font-size:11px;color:var(--ink3);margin-left:auto;text-align:right;max-width:220px;line-height:1.4;font-style:italic}
+.sec-body{padding:1.5rem}
 
-/* CANVAS */
-.canvas{margin-top:99px;flex:1;display:flex;flex-direction:column;align-items:center;padding:2.5rem 1.5rem 7rem}
+/* SETUP */
+.setup-card{background:var(--ink);border-radius:14px;padding:2rem;margin-bottom:1.5rem;display:none}
+.setup-card.visible{display:block}
+.setup-card h1{font-family:'DM Serif Display',serif;font-size:26px;color:#fff;margin-bottom:4px}
+.setup-card>p{font-size:13px;color:#6E6A62;margin-bottom:1.5rem}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.setup-field label{display:block;font-size:10px;color:#9A9589;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.setup-field input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:#fff;outline:none;transition:border-color .15s}
+.setup-field input:focus{border-color:var(--accent2)}
+.setup-field input::placeholder{color:#6E6A62}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px}
+.stat-box-val{font-size:16px;font-family:'DM Serif Display',serif;color:#fff}
+.stat-box-label{font-size:10px;color:#6E6A62;margin-top:2px}
 
-/* CHEAT CODE PANEL */
-.cheat-panel{width:100%;max-width:680px;background:linear-gradient(135deg,rgba(201,160,90,0.06),rgba(91,158,116,0.04));border:1px solid var(--gold-border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:none}
-.cheat-panel.visible{display:block;animation:fadeUp .25s ease both}
-.cheat-panel-title{font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
-.cheat-panel-title::after{content:'';flex:1;height:1px;background:var(--gold-border)}
-.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.cheat-item{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:.65rem .85rem}
-.cheat-item-label{font-size:8px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.3rem}
-.cheat-item-label.strong{color:var(--green)}
-.cheat-item-label.watch{color:var(--red)}
-.cheat-item ul{list-style:none;display:flex;flex-direction:column;gap:.2rem}
-.cheat-item ul li{font-size:11.5px;color:var(--ink2);line-height:1.45;padding-left:.85rem;position:relative}
-.cheat-item ul li::before{position:absolute;left:0;font-size:9px}
-.cheat-item.strong ul li::before{content:'✦';color:var(--green)}
-.cheat-item.watch ul li::before{content:'⚑';color:var(--red)}
+/* CHEAT PANEL */
+.cheat-panel{background:var(--surface);border:1px solid var(--amber-border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:none;box-shadow:var(--shadow-md)}
+.cheat-panel.visible{display:block}
+.cheat-header{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.cheat-header::after{content:'';flex:1;height:1px;background:var(--amber-border)}
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cheat-col{background:var(--surface2);border-radius:8px;padding:.9rem 1rem}
+.cheat-col-title{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.cheat-col.good .cheat-col-title{color:var(--green)}
+.cheat-col.bad .cheat-col-title{color:var(--red)}
+.cheat-item{font-size:12px;color:var(--ink2);padding:3px 0 3px 16px;position:relative;line-height:1.45;margin-bottom:1px}
+.cheat-item::before{position:absolute;left:0;font-size:9px;top:5px}
+.cheat-col.good .cheat-item::before{content:'✦';color:var(--green)}
+.cheat-col.bad .cheat-item::before{content:'⚑';color:var(--red)}
 
-/* STEP CARD */
-.step-card{width:100%;max-width:680px;display:none;animation:fadeUp .3s ease both}
-.step-card.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* TOGGLE DETAIL */
+.toggle-detail{margin-bottom:10px}
+.toggle-detail summary{font-size:11px;font-weight:500;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;border:1px solid var(--border);color:var(--ink3);user-select:none;background:var(--surface2)}
+.toggle-detail summary::-webkit-details-marker{display:none}
+.toggle-detail summary::before{content:'▸';font-size:9px;transition:transform .15s}
+.toggle-detail[open] summary::before{transform:rotate(90deg)}
+.toggle-detail.amber summary{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
+.toggle-detail.amber summary::before{color:var(--amber)}
+.toggle-detail.green summary{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.toggle-detail.green summary::before{color:var(--green)}
+.toggle-detail.purple summary{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple)}
+.toggle-detail.purple summary::before{color:var(--purple)}
+.toggle-detail.blue summary{background:var(--blue-bg);border-color:var(--blue-border);color:var(--blue)}
+.toggle-detail.blue summary::before{color:var(--blue)}
+.toggle-detail .detail-body{padding:10px 12px;font-size:12px;color:var(--ink2);line-height:1.55;border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;background:var(--surface)}
+.toggle-detail.amber .detail-body{background:var(--amber-bg);border-color:var(--amber-border)}
+.toggle-detail.green .detail-body{background:var(--green-bg);border-color:var(--green-border)}
+.toggle-detail.purple .detail-body{background:var(--purple-bg);border-color:var(--purple-border)}
+.toggle-detail.blue .detail-body{background:var(--blue-bg);border-color:var(--blue-border)}
 
-.card-eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:var(--ink3);margin-bottom:.35rem}
-.card-title{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--ink);margin-bottom:.2rem;line-height:1.15}
-.card-desc{font-size:12px;color:var(--ink3);margin-bottom:1.5rem;line-height:1.55}
-
-/* INTRO CARD */
-.intro-box{background:var(--surface2);border:1px solid var(--gold-border);border-radius:12px;padding:1.5rem 1.75rem;margin-bottom:1.25rem}
-.intro-fields{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
-.intro-field label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);margin-bottom:.3rem}
-.intro-field input{width:100%;background:var(--surface3);border:1px solid var(--border);border-radius:6px;padding:.5rem .75rem;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border .15s}
-.intro-field input:focus{border-color:var(--gold)}
-.tap-hint{font-size:10px;color:var(--ink3);font-style:italic;margin-bottom:.85rem}
-
-/* BLOCKS — base */
-.block{border-radius:var(--r);padding:.85rem 1.1rem;margin:.5rem 0;line-height:1.72;cursor:text;outline:none;transition:background .15s,border-color .15s;position:relative}
-.block-label{font-size:8px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;margin-bottom:.3rem;pointer-events:none}
-
-/* say */
-.block-say{background:var(--gold-bg);border:1px solid var(--gold-border);border-left:3px solid var(--gold);font-size:13.5px;color:var(--ink)}
-.block-say .block-label{color:var(--gold)}
-.block-say:hover,.block-say:focus{background:rgba(201,160,90,0.13);border-color:var(--gold)}
-
-/* jolt */
-.block-jolt{background:rgba(192,86,74,0.06);border:1px solid rgba(192,86,74,0.25);border-left:3px solid var(--red);font-size:13.5px;color:var(--ink)}
+/* SCRIPT BLOCKS */
+.q-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:1.1rem 0 .35rem}
+.block{border-radius:8px;padding:.85rem 1.1rem;margin:.4rem 0;line-height:1.7;font-size:.92rem;position:relative;cursor:text;outline:none;transition:background .15s,border-color .15s}
+.block-say{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:3px solid var(--amber);color:var(--ink)}
+.block-say:hover,.block-say:focus{background:#FEF0D0;border-color:var(--amber)}
+.block-jolt{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:3px solid var(--red);color:var(--ink)}
+.block-jolt:hover,.block-jolt:focus{background:#FBDDDA;border-color:var(--red)}
+.block-ask{background:var(--purple-bg);border:1.5px solid var(--purple-border);color:var(--ink)}
+.block-ask:hover,.block-ask:focus{background:rgba(91,59,158,.1);border-color:var(--purple)}
+.block-flag{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-radius:8px;font-size:.82rem;color:var(--ink2)}
+.block-green{background:var(--green-bg);border:1.5px solid var(--green-border);border-radius:8px;font-size:.82rem;color:var(--ink2)}
+.block-label{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;display:block}
+.block-say .block-label{color:var(--amber)}
 .block-jolt .block-label{color:var(--red)}
-.block-jolt:hover,.block-jolt:focus{background:rgba(192,86,74,0.1);border-color:var(--red)}
-
-/* ask */
-.block-ask{background:var(--violet-bg);border:1px solid var(--violet-border);font-size:13px;color:var(--ink)}
-.block-ask .block-label{color:var(--violet)}
-.block-ask:hover,.block-ask:focus{background:rgba(122,96,174,0.14);border-color:var(--violet)}
-
-/* flag */
-.block-flag{background:var(--amber-bg);border:1px solid var(--amber-border);font-size:12px;color:var(--ink2)}
+.block-ask .block-label{color:var(--purple)}
 .block-flag .block-label{color:var(--amber)}
-.block-flag:hover,.block-flag:focus{background:rgba(196,137,28,0.14);border-color:var(--amber)}
-
-/* green */
-.block-green{background:var(--green-bg);border:1px solid var(--green-border);font-size:12px;color:var(--ink2)}
 .block-green .block-label{color:var(--green)}
-.block-green:hover,.block-green:focus{background:rgba(91,158,116,0.14);border-color:var(--green)}
 
-/* COLLAPSIBLE LISTEN CUE */
-.listen-wrap{margin:.4rem 0}
-.listen-toggle{display:flex;align-items:center;gap:.5rem;cursor:pointer;padding:.35rem .5rem;border-radius:5px;transition:background .12s;border:none;background:none;width:100%;text-align:left}
-.listen-toggle:hover{background:var(--surface2)}
-.listen-toggle-label{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--sky);font-weight:600}
-.listen-toggle-icon{font-size:10px;color:var(--sky);transition:transform .2s;margin-left:auto}
-.listen-toggle-icon.open{transform:rotate(180deg)}
-.listen-body{background:var(--sky-bg);border:1px solid var(--sky-border);border-left:3px solid var(--sky);border-radius:var(--r);padding:.75rem 1.1rem;font-size:12.5px;color:var(--ink2);font-style:italic;line-height:1.6;cursor:text;outline:none;display:none;transition:background .15s}
-.listen-body.open{display:block;animation:fadeUp .2s ease both}
-.listen-body:focus{background:rgba(74,130,180,0.14);border-color:var(--sky);font-style:normal}
+.cn{color:var(--accent);font-weight:500}
+.rn{color:var(--blue);font-weight:500}
 
-/* Q LABEL */
-.q-label{font-size:8.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);margin:1.1rem 0 .35rem}
-.divider{border:none;border-top:1px solid var(--border);margin:1.1rem 0}
+/* TAGS */
+.tag-must{font-size:9px;background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);padding:2px 7px;border-radius:20px;font-weight:500}
+.tag-jolt{font-size:9px;background:var(--ink);color:var(--accent2);border:1px solid rgba(196,83,26,.3);padding:2px 7px;border-radius:20px;font-weight:500}
 
 /* ROLEPLAY */
-.roleplay-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.25rem;margin:.75rem 0;transition:border-color .15s}
-.roleplay-card:hover{border-color:var(--ink3)}
-.hw-tag{display:inline-block;font-size:7.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--red);background:var(--red-bg);border:1px solid var(--red-border);border-radius:4px;padding:1.5px 7px;margin-bottom:.5rem}
-.roleplay-line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--ink);margin-bottom:.65rem;line-height:1.45;cursor:text;outline:none}
-.roleplay-line:focus{border-bottom:1px dashed var(--red-border)}
+.rp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.rp-hw-tag{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);background:var(--red-bg);border:1px solid var(--red-border);border-radius:20px;padding:2px 8px;display:inline-block;margin-bottom:.6rem}
+.rp-line{font-family:'DM Serif Display',serif;font-style:italic;font-size:1rem;color:var(--ink);line-height:1.5;margin-bottom:.75rem;cursor:text;outline:none;border-radius:4px;padding:2px 4px}
+.rp-line:hover{background:var(--surface2)}
+.rp-line:focus{background:var(--surface2);box-shadow:0 0 0 2px rgba(196,83,26,.15)}
 
-/* SCORE ROW */
-.score-row{display:flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--border);flex-wrap:wrap}
-.score-label{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);white-space:nowrap}
-.sc{padding:.3rem .75rem;border-radius:5px;border:1px solid var(--border);background:var(--surface2);color:var(--ink3);font-size:11.5px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
-.sc:hover{border-color:var(--ink2);color:var(--ink)}
-.sc.s-strong{background:var(--green-bg);border-color:var(--green-border);color:var(--green);font-weight:600}
-.sc.s-good{background:var(--sky-bg);border-color:var(--sky-border);color:var(--sky);font-weight:600}
-.sc.s-avg{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber);font-weight:600}
-.sc.s-weak{background:var(--red-bg);border-color:var(--red-border);color:var(--red);font-weight:600}
-.score-note{flex:1;min-width:120px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:.3rem .65rem;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:11.5px;outline:none;transition:border .15s}
-.score-note:focus{border-color:var(--gold)}
+/* DIVIDER */
+hr.div{border:none;border-top:1px solid var(--border);margin:1.1rem 0}
 
-/* SCORECARD */
+/* NOTES AREA */
+.notes-area{background:var(--surface2);border-radius:7px;padding:9px 11px;border:1px solid var(--border);margin-top:8px}
+.notes-area-label{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:3px}
+.notes-area textarea{width:100%;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);resize:none;line-height:1.5;min-height:38px}
+.notes-area textarea::placeholder{color:var(--ink3)}
+
+/* CHECK ROW */
+.check-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.check-toggle{display:flex;border-radius:5px;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
+.check-toggle button{padding:4px 11px;font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:none;color:var(--ink3);transition:all .15s}
+.check-toggle button.pass{background:var(--green-bg);color:var(--green);font-weight:500}
+.check-toggle button.fail{background:var(--red-bg);color:var(--red);font-weight:500}
+.check-toggle button.flag{background:var(--amber-bg);color:var(--amber);font-weight:500}
+.check-label{font-size:11px;color:var(--ink3)}
+
+/* FILTER CHIPS */
 .filter-bar{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem}
-.filter-title{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);margin-bottom:.65rem}
+.filter-title{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.65rem}
 .filter-chips{display:flex;flex-wrap:wrap;gap:.45rem}
-.fc{font-size:11.5px;padding:.3rem .75rem;border-radius:5px;background:var(--surface3);border:1px solid var(--border);color:var(--ink3);cursor:pointer;transition:all .15s;user-select:none}
-.fc:hover{border-color:var(--ink2);color:var(--ink2)}
+.fc{font-size:.78rem;font-weight:500;padding:.3rem .7rem;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--ink3);cursor:pointer;transition:all .15s;user-select:none}
+.fc:hover{border-color:var(--ink3);color:var(--ink2)}
 .fc.met{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
 .fc.fail{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
-.filter-hint{font-size:10px;color:var(--ink3);margin-top:.5rem}
-.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
-.sc-cell{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem}
-.sc-cell-label{font-size:8.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:.25rem}
-.sc-cell-val{font-size:16px;font-weight:600;color:var(--ink3)}
-.cv-s{color:var(--green)} .cv-g{color:var(--sky)} .cv-a{color:var(--amber)} .cv-w{color:var(--red)}
-.sc-cell-note{font-size:10.5px;color:var(--ink3);margin-top:.2rem}
-.signal-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;font-size:13.5px;color:var(--ink3);line-height:1.55;margin-bottom:1.25rem}
+.filter-hint{font-size:.68rem;color:var(--ink3);margin-top:.5rem;font-style:italic}
 
-/* NOTES */
-.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+/* NOTES GRID */
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.5rem}
 .nf{display:flex;flex-direction:column;gap:.3rem}
 .nf.full{grid-column:1/-1}
-.nf label{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3)}
-.nf input,.nf textarea,.nf select{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.55rem .75rem;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:12.5px;outline:none;transition:border .15s;resize:vertical}
-.nf input:focus,.nf textarea:focus,.nf select:focus{border-color:var(--gold)}
-.nf select option{background:var(--surface2)}
-.rating-row{display:flex;gap:.4rem;flex-wrap:wrap}
-.rb{width:34px;height:34px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--ink3);font-size:13px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
-.rb:hover{border-color:var(--gold);color:var(--gold)}
-.rb.sel{background:var(--gold-bg);border-color:var(--gold);color:var(--gold);font-weight:600}
-.vrow{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.75rem}
-.vb{padding:.55rem 1.1rem;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--ink2);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:all .15s}
-.vb:hover{border-color:var(--ink2);color:var(--ink)}
-.vb.vp{border-color:var(--green-border);color:var(--green)} .vb.vp.sel{background:var(--green-bg)}
-.vb.vh{border-color:var(--amber-border);color:var(--amber)} .vb.vh.sel{background:var(--amber-bg)}
-.vb.vd{border-color:var(--red-border);color:var(--red)} .vb.vd.sel{background:var(--red-bg)}
+.nf label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.nf input,.nf textarea,.nf select{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);outline:none;transition:border-color .15s;width:100%}
+.nf input:focus,.nf textarea:focus,.nf select:focus{border-color:var(--accent)}
+.nf textarea{resize:vertical;min-height:56px}
+.rating-row{display:flex;gap:.35rem;flex-wrap:wrap}
+.rb{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--ink3);font-size:.85rem;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.rb:hover{border-color:var(--amber);color:var(--amber)}
+.rb.sel{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);font-weight:600}
+.vrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.vb{padding:.45rem 1rem;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s}
+.vb:hover{border-color:var(--ink3)}
+.vb.vp{border-color:var(--green);color:var(--green)}.vb.vp.sel{background:var(--green-bg)}
+.vb.vh{border-color:var(--amber);color:var(--amber)}.vb.vh.sel{background:var(--amber-bg)}
+.vb.vd{border-color:var(--red);color:var(--red)}.vb.vd.sel{background:var(--red-bg)}
 
 /* SUMMARY */
-.gen-btn{padding:.6rem 1.4rem;background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:6px;color:var(--gold);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s;margin-bottom:.75rem}
-.gen-btn:hover{background:rgba(201,160,90,0.16)}
-.summ-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.25rem;font-size:12.5px;color:var(--ink2);line-height:1.75;white-space:pre-wrap;display:none}
-.copy-btn{margin-top:.5rem;padding:.45rem 1rem;background:var(--surface3);border:1px solid var(--border);border-radius:6px;color:var(--ink2);font-size:11.5px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:none}
-.copy-btn:hover{border-color:var(--gold);color:var(--gold)}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
+.sc-cell{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem}
+.sc-cell-label{font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:.25rem}
+.sc-cell-val{font-family:'DM Serif Display',serif;font-size:1rem;font-weight:700;color:var(--ink3)}
+.cv-p{color:var(--green)}.cv-f{color:var(--red)}.cv-g{color:var(--amber)}
+.sc-cell-note{font-size:.7rem;color:var(--ink3);margin-top:.2rem}
+.signal-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;font-size:.9rem;color:var(--ink3);line-height:1.55;margin-bottom:1.25rem}
+.gen-btn{padding:.6rem 1.4rem;background:var(--ink);border:none;border-radius:20px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .15s;margin-bottom:.75rem}
+.gen-btn:hover{background:var(--accent)}
+.summ-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem;font-size:.82rem;color:var(--ink2);line-height:1.75;white-space:pre-wrap;display:none}
+.copy-btn{margin-top:.5rem;padding:.4rem 1rem;background:var(--blue);border:none;border-radius:20px;color:#fff;font-size:.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:none}
+.copy-btn:hover{background:var(--blue)}
 
-/* BOTTOM NAV */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;z-index:100}
-.nav-info{display:flex;flex-direction:column}
-.nav-step-num{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3)}
-.nav-step-name{font-size:13px;color:var(--ink2);margin-top:.1rem}
-.nav-btns{display:flex;gap:.65rem}
-.btn-back{padding:.5rem 1.1rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--ink3);font-family:'DM Sans',sans-serif;font-size:12.5px;cursor:pointer;transition:all .15s}
-.btn-back:hover{color:var(--ink);border-color:var(--ink3)}
-.btn-back:disabled{opacity:.3;cursor:default}
-.btn-next{padding:.5rem 1.5rem;border-radius:6px;border:1px solid var(--gold-border);background:var(--gold-bg);color:var(--gold);font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
-.btn-next:hover{background:rgba(201,160,90,0.16);border-color:var(--gold)}
-.arr{font-size:14px;transition:transform .15s}
-.btn-next:hover .arr{transform:translateX(3px)}
+/* NAV BAR */
+.nav-bar{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:1rem}
+.nav-btn{padding:9px 18px;border-radius:8px;border:1px solid var(--border);background:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink2);cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--surface2)}
+.nav-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav-btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.nav-btn:disabled{opacity:.3;cursor:default}
 
-@media(max-width:640px){
-  .topbar-names{display:none}
-  .intro-fields{grid-template-columns:1fr}
+/* CHEAT TOGGLE BTN */
+.cheat-btn{font-size:.75rem;font-weight:500;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:20px;padding:.35rem .9rem;color:var(--amber);cursor:pointer;transition:all .15s;margin-bottom:1.25rem;display:block;width:100%;text-align:left}
+.cheat-btn:hover{background:#FEF0D0}
+.cheat-btn.on{background:var(--amber-bg)}
+
+b.hl{font-weight:600;color:var(--ink)}
+
+@media(max-width:800px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto}
+  .main{padding:1.5rem}
   .notes-grid{grid-template-columns:1fr}
-  .sc-grid{grid-template-columns:1fr}
-  .canvas{padding:2rem 1rem 7rem}
   .cheat-grid{grid-template-columns:1fr}
+  .sc-grid{grid-template-columns:1fr}
+  .setup-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+<div class="app">
 
-<!-- TOP BAR -->
-<header class="topbar">
-  <div class="topbar-logo">Proliance</div>
-  <div class="topbar-sep"></div>
-  <div class="topbar-role">Exterior Design Specialist</div>
-  <div class="topbar-names">
-    <div class="name-chip">Interviewer: <span id="tb-r">—</span></div>
-    <div class="name-chip">Candidate: <span id="tb-c">—</span></div>
-    <button class="cheat-toggle-btn" id="cheat-btn" onclick="toggleCheat()">⚡ Cheat Codes</button>
-  </div>
-</header>
-
-<div class="progress-wrap"><div class="progress-fill" id="prog"></div></div>
-<nav class="step-nav" id="step-nav"></nav>
-
-<main class="canvas">
-
-  <!-- CHEAT CODE PANEL -->
-  <div class="cheat-panel" id="cheat-panel">
-    <div class="cheat-panel-title">Strong Candidate Signals — First Interview Filter</div>
-    <div class="cheat-grid">
-      <div class="cheat-item strong">
-        <div class="cheat-item-label strong">✦ Green Flags</div>
-        <ul>
-          <li>Applied intentionally — can say what stood out to them</li>
-          <li>Gives specific names, numbers, situations (not "I once had a client...")</li>
-          <li>Owns frustration without blaming everyone else</li>
-          <li>Has a clear income floor AND a stretch goal — knows both</li>
-          <li>Explains the insurance upgrade model back in their own words</li>
-          <li>Handles objections by asking questions, not just pivoting</li>
-          <li>Can say which roleplay felt hardest — and why</li>
-          <li>Excitement is specific — "the no-cold-call structure" not just "it sounds great"</li>
-          <li>Raises a real concern before the call ends</li>
-        </ul>
-      </div>
-      <div class="cheat-item watch">
-        <div class="cheat-item-label watch">⚑ Watch Out For</div>
-        <ul>
-          <li>"I'm just looking for an opportunity" — no real intentionality</li>
-          <li>Leaves current job without naming the real reason</li>
-          <li>Every story ends with them winning — no self-awareness</li>
-          <li>Vague income goals: "something better" / "whatever it pays"</li>
-          <li>Can't explain the upgrade concept back after you just explained it</li>
-          <li>Folds on the first objection — accepts the homeowner's premise</li>
-          <li>Picks the "easiest" roleplay as their hardest — performing, not reflecting</li>
-          <li>9 or 10 excitement with zero real reason — surface enthusiasm</li>
-          <li>No questions at the end — wasn't actually evaluating you</li>
-          <li>"Trust me, I can do this" energy without receipts</li>
-        </ul>
-      </div>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">Proliance<br>Interview Guide</div>
+  <div class="sb-role">Exterior Design Specialist</div>
+  <div class="sb-section">Sections</div>
+  <button class="sb-item active" onclick="goTo(0)"><span class="sb-dot"></span>Setup</button>
+  <button class="sb-item" onclick="goTo(1)"><span class="sb-dot"></span>Introduction<span class="sb-num">I</span></button>
+  <button class="sb-item" onclick="goTo(2)"><span class="sb-dot"></span>Work History<span class="sb-num">II</span></button>
+  <button class="sb-item" onclick="goTo(3)"><span class="sb-dot"></span>What They Want<span class="sb-num">III</span></button>
+  <button class="sb-item" onclick="goTo(4)"><span class="sb-dot"></span>Company Overview<span class="sb-num">IV</span></button>
+  <button class="sb-item" onclick="goTo(5)"><span class="sb-dot"></span>Behavioral<span class="sb-num">V</span></button>
+  <button class="sb-item" onclick="goTo(6)"><span class="sb-dot"></span>Objection Roleplay<span class="sb-num">VI</span></button>
+  <button class="sb-item" onclick="goTo(7)"><span class="sb-dot"></span>Schedule & Logistics<span class="sb-num">VII</span></button>
+  <button class="sb-item" onclick="goTo(8)"><span class="sb-dot"></span>Pay & Comp<span class="sb-num">VIII</span></button>
+  <button class="sb-item" onclick="goTo(9)"><span class="sb-dot"></span>Close & Verdict<span class="sb-num">IX</span></button>
+  <div class="sb-footer">
+    <div class="score-pill">
+      <div class="score-pill-label">Score</div>
+      <div class="score-pill-val" id="sidebar-score">0 / 14</div>
+      <div class="score-track"><div class="score-fill" id="sidebar-fill" style="width:0%"></div></div>
     </div>
   </div>
+</aside>
 
-  <!-- ══ STEP 0: INTRODUCTION ══ -->
-  <div class="step-card active" data-step="0">
-    <div class="card-eyebrow">Step 1 of 9</div>
-    <div class="card-title">Introduction</div>
-    <div class="card-desc">Enter names to populate the script. Tap any line to edit directly.</div>
+<main class="main">
 
-    <div class="intro-box">
-      <div class="intro-fields">
-        <div class="intro-field">
-          <label>Your Name</label>
-          <input type="text" id="recruiter-name" placeholder="e.g. Ressa" oninput="syncNames()">
+<!-- 0 SETUP -->
+<div class="setup-card visible" id="sec-0">
+  <h1>Exterior Design Specialist</h1>
+  <p>Fill in names — they'll populate throughout every question in the script. Tap any script line to edit it live.</p>
+  <div class="setup-grid">
+    <div class="setup-field"><label>Your name (recruiter)</label><input type="text" id="input-recruiter" placeholder="e.g. Ressa" oninput="updateNames()"/></div>
+    <div class="setup-field"><label>Candidate name</label><input type="text" id="input-candidate" placeholder="e.g. Maria" oninput="updateNames()"/></div>
+    <div class="setup-field"><label>Interview date</label><input type="text" id="input-date" placeholder="e.g. April 28"/></div>
+    <div class="setup-field"><label>Source / referral</label><input type="text" id="input-source" placeholder="e.g. Indeed, referral"/></div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-box-val">$900/wk base</div><div class="stat-box-label">+ 5% commission per visit</div></div>
+    <div class="stat-box"><div class="stat-box-val">$60K–$150K</div><div class="stat-box-label">Typical range year 1</div></div>
+    <div class="stat-box"><div class="stat-box-val">Mon–Sat</div><div class="stat-box-label">Weekdays 9–6 · Sat 9–3</div></div>
+  </div>
+</div>
+
+<!-- I INTRODUCTION -->
+<div class="sec-card" id="sec-1">
+  <div class="sec-header"><div class="sec-num">I</div><div class="sec-title">Introduction</div><div class="sec-goal">Set the tone. Mutual honesty upfront.</div></div>
+  <div class="sec-body">
+    <button class="cheat-btn" id="cheat-btn-1" onclick="toggleCheat()">⚡ Cheat Codes — strong signals &amp; red flags</button>
+    <div class="cheat-panel" id="cheat-panel">
+      <div class="cheat-header">First Interview Filter</div>
+      <div class="cheat-grid">
+        <div class="cheat-col good">
+          <div class="cheat-col-title">✦ Green Flags</div>
+          <div class="cheat-item">Applied intentionally — can say what stood out</div>
+          <div class="cheat-item">Specific names, numbers, situations</div>
+          <div class="cheat-item">Owns frustration without blaming everyone else</div>
+          <div class="cheat-item">Clear income floor AND stretch goal</div>
+          <div class="cheat-item">Explains the insurance upgrade model back naturally</div>
+          <div class="cheat-item">Handles objections by asking questions first</div>
+          <div class="cheat-item">Can say which roleplay felt hardest — and why</div>
+          <div class="cheat-item">Excitement is specific — names something real</div>
+          <div class="cheat-item">Raises a real concern before the call ends</div>
         </div>
-        <div class="intro-field">
-          <label>Candidate Name</label>
-          <input type="text" id="candidate-name" placeholder="e.g. Maria" oninput="syncNames()">
+        <div class="cheat-col bad">
+          <div class="cheat-col-title">⚑ Watch Out For</div>
+          <div class="cheat-item">"Just looking for an opportunity" — no intentionality</div>
+          <div class="cheat-item">Leaves current job without naming the real reason</div>
+          <div class="cheat-item">Every story ends with them winning — no self-awareness</div>
+          <div class="cheat-item">Vague income goals: "something better"</div>
+          <div class="cheat-item">Can't explain the upgrade concept back after you explained it</div>
+          <div class="cheat-item">Folds on the first objection — accepts the homeowner's premise</div>
+          <div class="cheat-item">Picks the "easiest" roleplay as their hardest</div>
+          <div class="cheat-item">9 or 10 excitement with zero real reason</div>
+          <div class="cheat-item">No questions at the end — wasn't evaluating you</div>
         </div>
       </div>
-      <div class="tap-hint">✎ Tap any script line to edit it.</div>
-
-      <div class="q-label" style="margin-top:0">Rapport Opener</div>
-      <div class="block block-say" contenteditable="true">"Hi, is this <span class="cname">[Name]</span>? Hey — this is <span class="rname">[Recruiter]</span> from Proliance. How's your day going?"</div>
-
-      <div class="q-label">Purpose Statement</div>
-      <div class="block block-say" contenteditable="true">"Hey, thank you so much for being here. I just want to let you know upfront — the purpose of this call is really just to understand how this opportunity fits what you're looking for. That way, we can both protect our time and move forward intentionally. So if at any point it's not a fit on our end, I'll tell you straight. And if you feel like it's not a fit for you, you're welcome to say that too. Is that fair?"</div>
-
-      <div class="listen-wrap">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">How do they receive this? A relaxed "yeah, absolutely" is a good sign — they're comfortable with mutual honesty. A slightly stiff or overly formal response means they're in performance mode and may stay guarded. Note it — it usually carries through the whole call.</div>
-      </div>
-
-      <div class="q-label">Intentionality Check</div>
-      <div class="block block-ask" contenteditable="true">"So — you applied for our In Home Sales position. Before I get into anything, quick question: did you actually read through the full job post before you applied, or are you applying to a bunch of positions right now?"</div>
-
-      <div class="listen-wrap">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">You're not looking for a perfect answer — you're looking for honesty. "I've been applying to a few things but this one caught my attention because..." is actually a good answer. "Yes I read everything" with no specific detail to back it up is a weaker signal than someone who admits they're exploring but can name something specific. Bulk-applying is okay — but if they can't name one thing that stood out, that's your first flag.</div>
-      </div>
-
-      <div class="q-label">Awareness Question</div>
-      <div class="block block-ask" contenteditable="true">"And what caught your attention — what made this something you actually wanted to pursue?"</div>
-
-      <div class="listen-wrap">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For — 3 Scenarios</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">
-SCENARIO 1 — Specific answer ("the scheduled appointments stood out" / "I liked that it's not cold calling"):
-✦ Strong signal. They read it and something resonated. Reflect it back: "Yeah, that's one of the things that separates us — let me walk you through how that actually works."
-
-SCENARIO 2 — Vague answer ("it's a sales role, roofing company, seemed like a good opportunity"):
-→ Data, not a disqualifier. Don't correct them yet — you haven't explained the role fully. Just acknowledge and move forward: "Got it — so you didn't have a ton of detail going in. That's totally fine, that's exactly what this call is for." Then note it mentally. The real test comes during the company overview — if they retain the model after you explain it, vagueness upfront matters less.
-
-SCENARIO 3 — Wrong answer ("I thought it was door-to-door" / "I saw it was inside sales"):
-→ Don't correct them directly — it puts them on defense. Neutralize it: "Yeah, there are a lot of different versions of this kind of role out there — let me tell you exactly how ours works so we're on the same page." You're not validating the wrong answer, just keeping them comfortable enough to stay honest. Move into the overview when you get there.</div>
-      </div>
-
-      <div class="q-label">Expectation Set</div>
-      <div class="block block-say" contenteditable="true">"Perfect. This usually takes about 15–20 minutes. It's not a formal interview — it's really just a conversation. I want to understand what you're looking for, and you should be figuring out if this makes sense for you too. Sound good?"</div>
     </div>
 
-    <div class="score-row">
-      <span class="score-label">Intro</span>
-      <button class="sc" data-sec="intro" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="intro" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="intro" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="intro" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-intro" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Before you start</summary><div class="detail-body">This is a phone screen — keep energy warm and conversational. You're not interrogating, you're having a real conversation. The pre-frame at the start removes their guard and signals this will be different from a typical recruiter call. <b class="hl">Watch their reaction to the mutual honesty frame — it tells you a lot.</b></div></details>
+
+    <div class="q-label">Rapport opener</div>
+    <div class="block block-say" contenteditable="true">"Hi, is this <span class="cn">___</span>? Hey — this is <span class="rn">___</span> from Proliance. How's your day going?"</div>
+
+    <div class="q-label">Purpose statement</div>
+    <div class="block block-say" contenteditable="true">"Thank you so much for being here. I want to be upfront — the purpose of this call is to understand how this opportunity fits what you're looking for. That way, we can both protect our time and move forward intentionally. If at any point it's not a fit on our end, I'll tell you straight. And if you feel like it's not a fit for you, you're welcome to say that too. Is that fair?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">A relaxed "yeah, absolutely" is a good sign — comfortable with mutual honesty. A slightly stiff or overly formal response means they're in performance mode and may stay guarded. Note it — it usually carries through the whole call.</div></details>
+
+    <div class="q-label">Intentionality check</div>
+    <div class="block block-ask" contenteditable="true">"So — you applied for our In Home Sales position. Quick question before I get into anything: did you actually read through the full job post, or are you applying to a bunch of things right now?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">You're not looking for a perfect answer — you're looking for honesty. "I've been applying to a few things but this one caught my attention because..." is actually a good answer. Bulk-applying is okay — but if they can't name one thing that stood out, that's your first flag.</div></details>
+
+    <div class="q-label">Awareness question</div>
+    <div class="block block-ask" contenteditable="true">"And what caught your attention — what made this something you actually wanted to pursue?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for — 3 scenarios</summary><div class="detail-body"><b class="hl">Scenario 1 — Specific answer</b> ("the scheduled appointments stood out" / "no cold calling"): Strong signal. Reflect it back: "Yeah, that's one of the things that separates us — let me walk you through how that works."<br><br><b class="hl">Scenario 2 — Vague answer</b> ("seemed like a good opportunity"): Data, not a disqualifier. Don't correct them — you haven't explained the role yet. Just move forward: "Got it, that's exactly what this call is for." The real test is whether they retain the model after you explain it.<br><br><b class="hl">Scenario 3 — Wrong answer</b> ("I thought it was door-to-door"): Don't correct directly — it puts them on defense. Neutralize: "Yeah, there are a lot of versions of this out there — let me tell you exactly how ours works."</div></details>
+
+    <div class="q-label">Expectation set</div>
+    <div class="block block-say" contenteditable="true">"This usually takes about 15–20 minutes. It's not a formal interview — it's really just a conversation. I want to understand what you're looking for, and you should be figuring out if this makes sense for you too. Sound good?"</div>
+
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="First impression, energy, how they received the mutual honesty frame..." oninput="autoResize(this)" data-key="intro"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'intro','pass')">Pass</button><button onclick="setCheck(this,'intro','flag')">Flag</button><button onclick="setCheck(this,'intro','fail')">No</button></div><span class="check-label">Applied with intention — honest, not performing</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 1: WORK HISTORY ══ -->
-  <div class="step-card" data-step="1">
-    <div class="card-eyebrow">Step 2 of 9</div>
-    <div class="card-title">Work History & Motivation</div>
-    <div class="card-desc">Get their real story — not the rehearsed version. Tap any block to edit.</div>
+<!-- II WORK HISTORY -->
+<div class="sec-card" id="sec-2">
+  <div class="sec-header"><div class="sec-num">II</div><div class="sec-title">Work History & Motivation</div><div class="sec-goal">Get their real story — not the rehearsed version.</div></div>
+  <div class="sec-body">
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">The goal here is specificity vs. vagueness. <b class="hl">Vague answers mean they're summarizing, not remembering.</b> Real candidates describe their day-to-day in concrete terms. Push gently for detail any time you hear a generalization.</div></details>
 
-    <div class="q-label">Q1 — What They're Doing Now</div>
+    <div class="q-label">Q1 — What they're doing now</div>
     <div class="block block-say" contenteditable="true">"Walk me through what you're doing right now — and what specifically were you responsible for day to day? Not the title — what did you actually do?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Vague vs. specific. "I handled sales" is vague. "I was doing 30–40 outbound calls a day, managing a pipeline of about 60 accounts" is specific. <b class="hl">The more specific they are without being prompted, the more they actually owned their role.</b></div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">Vague vs. specific. "I handled sales" is vague. "I was doing 30–40 outbound calls a day, managing a pipeline of about 60 accounts" is specific. The more specific they are without being prompted, the more they actually owned their role.</div>
-    </div>
+    <div class="q-label">Q2 — Why they're leaving</div>
+    <div class="block block-say" contenteditable="true">"Most people don't start looking unless something's been bothering them for a while — could be the environment, the pay, feeling stuck. What's been the thing for you?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Honesty and self-awareness. Are they blaming everyone else — bad management, unfair pay, toxic environment — without owning any part of it? Or do they say something like "I outgrew the role and didn't speak up about it soon enough"? <b class="hl">The second type is coachable. The first type brings that same energy here.</b></div></details>
 
-    <div class="q-label">Q2 — Why They're Leaving</div>
-    <div class="block block-say" contenteditable="true">"Honestly, most people don't start looking unless something's been bothering them for a while — could be the environment, the pay, feeling stuck, whatever it is. What's been the thing for you?"</div>
-
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">Honesty and self-awareness. Are they blaming everyone else — bad management, unfair pay, toxic environment — without owning any part of it? Or do they say something like "I outgrew the role and didn't speak up about it soon enough"? The second type is coachable. The first type brings that same energy here.</div>
-    </div>
-
-    <div class="q-label">Q2 Follow-Up — The Jolt</div>
+    <div class="q-label">Q2 Follow-up — The jolt</div>
     <div class="block block-jolt" contenteditable="true">"Is that frustration the main reason you're making a move — or is there something else underneath it that you haven't fully named yet?"</div>
+    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">This is where real candidates go deeper. They pause, think, and give you something more honest. <b class="hl">The pause before the answer is often more revealing than the answer itself.</b> Entitled candidates either repeat themselves louder or pivot to a positive spin.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">This is where real candidates go deeper. They pause, think, and give you something more honest — "honestly, I've been underpaid for two years and I just stopped pushing back." Entitled candidates either repeat themselves louder or pivot to a positive spin. The pause before the answer is often more revealing than the answer itself.</div>
-    </div>
-
-    <div class="q-label">Q3 — Sales Background</div>
+    <div class="q-label">Q3 — Sales background</div>
     <div class="block block-say" contenteditable="true">"And what kind of sales experience have you had — even if it wasn't labeled as sales?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Persuasion, communication, influence in any form. Customer service, teaching, negotiating — all count. If they've never done anything adjacent to sales and have no self-awareness about it, that's a flag for a commission-based field role.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">Persuasion, communication, influence in any form. Customer service, teaching, negotiating — all count. If something stands out, reflect it back. If they've never done anything adjacent to sales and have no self-awareness about it, that's a flag for a commission-only field role.</div>
-    </div>
-
-    <div class="score-row">
-      <span class="score-label">Work History</span>
-      <button class="sc" data-sec="history" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="history" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="history" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="history" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-history" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Specific or vague? Real reason for leaving? Any self-awareness?" oninput="autoResize(this)" data-key="history"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'history','pass')">Pass</button><button onclick="setCheck(this,'history','flag')">Flag</button><button onclick="setCheck(this,'history','fail')">No</button></div><span class="check-label">Specific stories — owns frustration, some sales awareness</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 2: WHAT THEY WANT ══ -->
-  <div class="step-card" data-step="2">
-    <div class="card-eyebrow">Step 3 of 9</div>
-    <div class="card-title">What They Want</div>
-    <div class="card-desc">Let them paint the picture first. Income anchoring happens here — before you pitch comp.</div>
+<!-- III WHAT THEY WANT -->
+<div class="sec-card" id="sec-3">
+  <div class="sec-header"><div class="sec-num">III</div><div class="sec-title">What They Want</div><div class="sec-goal">Income anchoring happens here — before you pitch comp.</div></div>
+  <div class="sec-body">
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">Let them paint the picture first. <b class="hl">You're collecting two numbers — their floor and their goal.</b> You'll use both when you get to comp. If their goal is higher than average performance here, name the gap honestly. A candidate who needs convincing about commission upside is not ready for this role.</div></details>
 
-    <div class="q-label">Q1 — Perfect Role</div>
-    <div class="block block-say" contenteditable="true">"So — what's the perfect role for you? Not the title. Day to day, what are you actually doing, and what does the pay look like?"</div>
+    <div class="q-label">Q1 — Perfect role</div>
+    <div class="block block-say" contenteditable="true">"What's the perfect role for you? Not the title. Day to day, what are you actually doing, and what does the pay look like?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Are they describing something that actually matches this role — or are they just saying yes to everything? "I want to be in front of people, building relationships, and I want my income tied to my effort" is aligned. "I want stability and a team environment" starts to diverge. Don't push — just note the gap.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">Are they describing something that actually matches this role — or are they just saying yes to everything? "I want to be in front of people, building relationships, and I want my income tied to my effort" is aligned. "I want stability and a team environment" starts to diverge. Don't push them — just note the gap.</div>
-    </div>
-
-    <div class="q-label">Q2 — Income Floor</div>
+    <div class="q-label">Q2 — Income floor</div>
     <div class="block block-say" contenteditable="true">"What did you make in your last full year in sales — your best year?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body"><b class="hl">This is your anchor.</b> Whatever number they give you — remember it. You'll use it when you get to comp. If they're vague ("around $40K, maybe $50K") they either don't track their income or they're embarrassed by it. Either way, note it.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">This is your anchor. Whatever number they give you — remember it. You'll use it when you get to comp. If they're vague ("around $40K, maybe $50K") they either don't track their income or they're embarrassed by it. Either way, note it.</div>
-    </div>
-
-    <div class="q-label">Q3 — Income Goal + Jolt</div>
-    <div class="block block-say" contenteditable="true">"Okay. And if you were to spend the next 365 days here — what's the number you need to hit, and what's the number that would make you feel like you made the right call?"</div>
-
+    <div class="q-label">Q3 — Income goal + jolt</div>
+    <div class="block block-say" contenteditable="true">"If you spend the next 365 days here — what's the number you need to hit, and what's the number that would make you feel like you made the right call?"</div>
     <div class="block block-jolt" contenteditable="true">"And what makes you think you can actually hit it?"</div>
+    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">Two numbers — floor and goal. The gap between them tells you their self-belief. <b class="hl">The jolt separates conviction from ambition.</b> "I've done it before at X, I know what the daily activity looks like" = real conviction. "I'm just really motivated" = talk.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">Two numbers — floor and goal. The gap between them tells you their self-belief. The follow-up jolt separates conviction from ambition. "I've done it before at X, I know what the daily activity looks like" = real conviction. "I'm just really motivated" = talk. Great talkers freeze slightly here or give you a motivational speech with no receipts.</div>
-    </div>
-
-    <div class="score-row">
-      <span class="score-label">What They Want</span>
-      <button class="sc" data-sec="wants" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="wants" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="wants" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="wants" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-wants" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Floor: ___ Goal: ___ Conviction behind the goal?" oninput="autoResize(this)" data-key="wants"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'wants','pass')">Pass</button><button onclick="setCheck(this,'wants','flag')">Flag</button><button onclick="setCheck(this,'wants','fail')">No</button></div><span class="check-label">Clear floor + goal — backed by real conviction</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 3: COMPANY OVERVIEW ══ -->
-  <div class="step-card" data-step="3">
-    <div class="card-eyebrow">Step 4 of 9</div>
-    <div class="card-title">Company & Role Overview</div>
-    <div class="card-desc">Educate before you pitch. Contrast how other companies do it vs. how you do it — then test retention.</div>
+<!-- IV COMPANY OVERVIEW -->
+<div class="sec-card" id="sec-4">
+  <div class="sec-header"><div class="sec-num">IV</div><div class="sec-title">Company & Role Overview</div><div class="sec-goal">Educate before you pitch. Then test retention.</div></div>
+  <div class="sec-body">
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">This section is 60% you talking. That's intentional — you're giving them the model clearly so you can test whether they retained it. <b class="hl">The retention check at the end is the real filter.</b> If they can't explain the upgrade concept back, they weren't listening — or don't process quickly enough for a live appointment.</div></details>
 
     <div class="block block-say" contenteditable="true">"So let me tell you what we actually do and where your role fits in."</div>
     <div class="block block-say" contenteditable="true">"We're a roofing company — but 80 to 90% of our jobs are paid through the homeowner's insurance because of storm damage. Most homeowners don't know how to navigate that process, and that's where we come in."</div>
-    <div class="block block-say" contenteditable="true">"Most companies in this space have one person doing everything from A to Z — setting the appointment, inspecting the property, filing the insurance claim, being on-site when the adjuster shows up, fighting for approval, all the way through to completion. One person handles all of it."</div>
+    <div class="block block-say" contenteditable="true">"Most companies in this space have one person doing everything from A to Z — setting the appointment, inspecting the property, filing the insurance claim, being on-site when the adjuster shows up, all the way through to completion."</div>
     <div class="block block-say" contenteditable="true">"We don't do that. We break it up. We have people who set the appointments. We have closers — that's this role — who meet with the homeowner and walk them through their options. And then we have a separate person who handles execution once the job is approved."</div>
-    <div class="block block-say" contenteditable="true">"Your role is the design meeting. It's a scheduled appointment — they're expecting you. Insurance covers the base materials, the bare minimum. Your job is to show them what's available beyond that — materials that last longer, look better, and increase the value of the home. They're already getting a new roof. They're just deciding what version they end up with."</div>
+    <div class="block block-say" contenteditable="true">"Your role is the design meeting. It's a scheduled appointment — they're expecting you. Insurance covers the base materials, the bare minimum. Your job is to show them what's available beyond that — materials that last longer, look better, and increase the value of the home. They're already getting a new roof. They're just deciding what version."</div>
     <div class="block block-say" contenteditable="true">"It's less like pushing a sale and more like guiding someone toward a smarter choice while the opportunity is already in front of them."</div>
-
-    <hr class="divider">
-
+    <hr class="div">
     <div class="block block-ask" contenteditable="true">"Does that make sense so far?"</div>
     <div class="block block-ask" contenteditable="true">"Okay — let's say I'm the homeowner and I say: 'If insurance is already covering it, why would I pay extra?' Walk me through how you'd respond — in your own words."</div>
-
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">Did they retain the model? Key phrase: they're only paying the difference on the upgrade, not the full roof. Insurance covers the majority. If they can't explain that back — they either weren't listening or don't process quickly. If they reframe it naturally ("you're just deciding what version you end up with") that's a strong signal.</div>
-    </div>
-
-    <div class="block block-flag" contenteditable="true">🚩 Red Flag — Can't explain the upgrade concept back at all after you just explained it. Not listening, or doesn't process quickly.</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>What a strong answer sounds like</summary><div class="detail-body">Key phrase they need to land: <b class="hl">you're only paying the difference on the upgrade, not the full roof. Insurance covers the majority.</b> If they can't explain that back — they either weren't listening or don't process quickly. If they reframe it naturally ("you're just deciding what version you end up with") that's a strong signal.</div></details>
+    <div class="block block-flag" contenteditable="true">🚩 Red Flag — Can't explain the upgrade concept back at all after you just explained it.</div>
     <div class="block block-green" contenteditable="true">✓ Green Signal — Reframes it naturally and adds their own layer to it without being prompted.</div>
 
-    <div class="score-row">
-      <span class="score-label">Overview</span>
-      <button class="sc" data-sec="overview" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="overview" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="overview" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="overview" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-overview" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Could they explain the upgrade concept back? What did they say?" oninput="autoResize(this)" data-key="overview"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'overview','pass')">Pass</button><button onclick="setCheck(this,'overview','flag')">Flag</button><button onclick="setCheck(this,'overview','fail')">No</button></div><span class="check-label">Retained the model — can explain the upgrade angle</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 4: BEHAVIORAL ══ -->
-  <div class="step-card" data-step="4">
-    <div class="card-eyebrow">Step 5 of 9</div>
-    <div class="card-title">Behavioral Questions</div>
-    <div class="card-desc">Story-based — you want specifics, not speeches. Every question has a jolt built in.</div>
+<!-- V BEHAVIORAL -->
+<div class="sec-card" id="sec-5">
+  <div class="sec-header"><div class="sec-num">V</div><div class="sec-title">Behavioral Questions</div><div class="sec-goal">Story-based. Every question has a jolt. Push for specifics.</div></div>
+  <div class="sec-body">
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body"><b class="hl">Vague answers here are red flags, not just weak signals.</b> Real experience has specific detail locked in. If they can't describe what they said, what the other person said, and what shifted — they're summarizing a story they heard, not one they lived.</div></details>
 
-    <div class="q-label">Q1 — Upsell Instinct</div>
+    <div class="q-label">Q1 — Upsell instinct</div>
     <div class="block block-say" contenteditable="true">"Tell me about a time you convinced someone to spend more than they originally planned. Walk me through the situation — what did you say, and what did they say right before they agreed?"</div>
+    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">The jolt is <b class="hl">"what did they say right before they agreed."</b> Real experience has that detail locked in. Vague candidates can't answer it without stumbling — they'll say "they just said yes" or dodge the question entirely.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">The jolt is "what did they say right before they agreed." Real experience has that detail locked in. Vague candidates can't answer it without stumbling — they'll say something like "they just kind of came around." That tells you everything. Strong candidates say "she said 'okay but what's the actual difference in cost' — and that's when I knew she was in."</div>
-    </div>
-
-    <div class="q-label">Q2 — Rapport Building</div>
+    <div class="q-label">Q2 — Rapport building + jolt</div>
     <div class="block block-say" contenteditable="true">"Was there a time you needed to build trust with someone quickly — a stranger, a client, anyone? What did you do?"</div>
-
     <div class="block block-jolt" contenteditable="true">"What do you think most people get wrong about building trust quickly?"</div>
+    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">The follow-up jolt forces an opinion, not a memory. <b class="hl">Self-aware candidates say something specific and a little uncomfortable</b> — "most people try too hard to be liked and it comes across as fake." Generic answers like "just be genuine" are not real insight.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">The follow-up jolt forces an opinion, not a memory. Great talkers give you a motivational non-answer: "most people just don't listen enough." Self-aware candidates say something specific and a little uncomfortable — "most people try too hard to be liked and it comes across as fake." That kind of answer shows they've actually thought about it.</div>
-    </div>
+    <div class="q-label">Q3 — Handling a bad week</div>
+    <div class="block block-say" contenteditable="true">"This is a commission-based role. There will be weeks where you work hard and the numbers just don't land. Have you had a week like that before? What happened and what did you do?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">This is the resilience filter. <b class="hl">Real candidates give you a specific week</b> — "I had three no-shows in a row and by Thursday I was questioning everything." What they did after is the real data point — did they spiral or recalibrate?</div></details>
 
-    <div class="q-label">Q3 — Handling a Bad Week</div>
-    <div class="block block-say" contenteditable="true">"This is a commission-based role. There will be weeks where you work hard and the numbers just don't land — appointments don't close, and your paycheck reflects that. Honestly, most people don't start looking unless something's been bothering them — so tell me: have you had a week like that before? What happened and what did you do?"</div>
-
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">This is the resilience filter. Entitled candidates say it hasn't really happened or pivot straight to a win. Real candidates give you a specific week — "I had three no-shows in a row and by Thursday I was questioning everything." What they did after is the real data point. Did they adjust, ask for help, or spiral? Adjusters pass. Spirallers don't last in commission-based field roles.</div>
-    </div>
-
-    <div class="score-row">
-      <span class="score-label">Behavioral</span>
-      <button class="sc" data-sec="behavioral" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="behavioral" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="behavioral" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="behavioral" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-behavioral" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Specific stories? Did they know what the client said right before they agreed? Resilience signal?" oninput="autoResize(this)" data-key="behavioral"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'behavioral','pass')">Pass</button><button onclick="setCheck(this,'behavioral','flag')">Flag</button><button onclick="setCheck(this,'behavioral','fail')">No</button></div><span class="check-label">Specific stories — instinct, rapport, resilience</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 5: ROLEPLAY ══ -->
-  <div class="step-card" data-step="5">
-    <div class="card-eyebrow">Step 6 of 9</div>
-    <div class="card-title">Objection Roleplay</div>
-    <div class="card-desc">Four real scenarios. You're listening for instinct — how they think under light pressure.</div>
+<!-- VI ROLEPLAY -->
+<div class="sec-card" id="sec-6">
+  <div class="sec-header"><div class="sec-num">VI</div><div class="sec-title">Objection Roleplay</div><div class="sec-goal">You're listening for instinct — how they think under light pressure.</div></div>
+  <div class="sec-body">
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>How to run this section</summary><div class="detail-body">Set it up simply — "I'm going to throw out a few real scenarios. Just respond how you normally would." <b class="hl">Don't coach them before each one.</b> You want their first instinct, not their prepared answer. After all four, hit the debrief jolt — it's the most revealing question of this section.</div></details>
+    <div class="block block-say" contenteditable="true">"Alright — I'm going to throw out a few real scenarios. Just respond how you normally would."</div>
+    <hr class="div">
 
-    <div class="block block-say" contenteditable="true">"Alright — I'm going to throw out a few real scenarios. Just respond how you normally would. Nothing perfect — I just want to hear how you think."</div>
-    <hr class="divider">
-
-    <div class="roleplay-card">
-      <div class="hw-tag">Homeowner Says</div>
-      <div class="roleplay-line" contenteditable="true">"I can't afford the upgrade right now."</div>
-      <div class="listen-wrap" style="margin-top:.5rem">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">Do they reframe using the insurance angle without being reminded — "you're only covering the difference"? Or do they fold and say "I understand, no problem"? Someone who folds on the first objection is not a closer.</div>
-      </div>
-      <div class="block block-jolt" style="margin-top:.5rem" contenteditable="true">"Where did that approach come from — trained on it or figured it out yourself?"</div>
-      <div class="listen-wrap">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">Specificity = mastery. Vagueness = borrowed. "I learned that reframe from my manager at X" is real. "I've just always been good at that" is a red flag.</div>
-      </div>
+    <div class="rp-card">
+      <div class="rp-hw-tag">Homeowner Says</div>
+      <div class="rp-line" contenteditable="true">"I can't afford the upgrade right now."</div>
+      <details class="toggle-detail green" style="margin-bottom:8px"><summary>Listen for</summary><div class="detail-body">Do they reframe using the insurance angle without being reminded? Strong: "The insurance covers the roof — you're really just deciding what version you end up with. The upgrade is the difference, not the full cost." Weak: "I understand, no problem" — folds immediately.</div></details>
+      <div class="block block-jolt" contenteditable="true">"Where did that approach come from — trained on it or figured it out yourself?"</div>
+      <details class="toggle-detail purple" style="margin-bottom:0"><summary>What you're testing with the jolt</summary><div class="detail-body">Specificity = mastery. Vagueness = borrowed. Someone who figured it out themselves can tell you the exact situation where they first used it.</div></details>
     </div>
 
-    <div class="roleplay-card">
-      <div class="hw-tag">Homeowner Says</div>
-      <div class="roleplay-line" contenteditable="true">"My spouse isn't here — they handle these decisions."</div>
-      <div class="listen-wrap" style="margin-top:.5rem">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">Do they create urgency or just reschedule? "Can we loop them in right now — even a quick call?" is strong. "Sure, I'll come back" with no plan is walking away from the deal.</div>
-      </div>
+    <div class="rp-card">
+      <div class="rp-hw-tag">Homeowner Says</div>
+      <div class="rp-line" contenteditable="true">"My spouse isn't here — they handle these decisions."</div>
+      <details class="toggle-detail green" style="margin-bottom:0"><summary>Listen for</summary><div class="detail-body">Do they create urgency or just reschedule passively? Strong: "Can we loop them in right now — even a quick call?" or "Can we set a time this week when you're both available?" Weak: "Okay, I'll follow up when they're back."</div></details>
     </div>
 
-    <div class="roleplay-card">
-      <div class="hw-tag">Homeowner Says</div>
-      <div class="roleplay-line" contenteditable="true">"We're planning to sell soon — so it's probably not worth upgrading."</div>
-      <div class="listen-wrap" style="margin-top:.5rem">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">Do they paint the future or accept the premise? A closer sells the outcome: upgraded materials = higher listing price, faster sale, stronger curb appeal. If they just say "I understand" — that's a lost deal.</div>
-      </div>
+    <div class="rp-card">
+      <div class="rp-hw-tag">Homeowner Says</div>
+      <div class="rp-line" contenteditable="true">"We're planning to sell soon — so it's probably not worth upgrading."</div>
+      <details class="toggle-detail green" style="margin-bottom:0"><summary>Listen for</summary><div class="detail-body">Do they paint the future or accept the premise? Strong: "Actually if you're selling — this matters even more. A premium roof is a selling point, not an expense. Buyers inspect it. Basic coverage is the floor — everyone expects it. You're already replacing it; the upgrade cost is marginal compared to what it does for your listing price." Weak: agrees and moves on.</div></details>
     </div>
 
-    <div class="roleplay-card">
-      <div class="hw-tag">Homeowner Says</div>
-      <div class="roleplay-line" contenteditable="true">"I need to think about it."</div>
-      <div class="listen-wrap" style="margin-top:.5rem">
-        <button class="listen-toggle" onclick="toggleListen(this)">
-          <span class="listen-toggle-label">👂 Listen For</span>
-          <span class="listen-toggle-icon">▼</span>
-        </button>
-        <div class="listen-body" contenteditable="true">Do they ask what's unclear, or hand over a card and leave? "What part do you want to think through — maybe I can help right now." Best candidates surface the real objection instead of accepting the exit.</div>
-      </div>
+    <div class="rp-card">
+      <div class="rp-hw-tag">Homeowner Says</div>
+      <div class="rp-line" contenteditable="true">"I need to think about it."</div>
+      <details class="toggle-detail green" style="margin-bottom:0"><summary>Listen for</summary><div class="detail-body">Do they ask what's unclear, or hand over a card and leave? Best: "Of course — can I ask, is there a specific part you're not sure about? Sometimes what feels like 'I need to think' is actually a question that hasn't been answered yet." Weak: "Sure, take your time" — the deal is dead and they don't know it.</div></details>
     </div>
 
-    <div class="q-label" style="margin-top:1.1rem">Debrief</div>
+    <hr class="div">
+    <div class="q-label">Debrief — The jolt</div>
     <div class="block block-jolt" contenteditable="true">"Which of those four felt hardest for you — and why?"</div>
+    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body"><b class="hl">A self-aware candidate tells you where they actually struggled.</b> A performer picks the one that made them look best. This is the most revealing question in the whole roleplay section — the answer tells you their self-awareness level more than any of the actual responses did.</div></details>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">A self-aware candidate tells you where they actually struggled. A performer picks the one that made them look best, or says "honestly none of them were that hard" — which tells you everything you need to know.</div>
-    </div>
-
-    <div class="score-row">
-      <span class="score-label">Roleplay</span>
-      <button class="sc" data-sec="roleplay" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="roleplay" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="roleplay" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="roleplay" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-roleplay" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Which objections did they handle well? Where did they fold? What did the debrief reveal?" oninput="autoResize(this)" data-key="roleplay"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'roleplay','pass')">Pass</button><button onclick="setCheck(this,'roleplay','flag')">Flag</button><button onclick="setCheck(this,'roleplay','fail')">No</button></div><span class="check-label">Handled 2+ objections — self-aware on the debrief</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 6: LOGISTICS ══ -->
-  <div class="step-card" data-step="6">
-    <div class="card-eyebrow">Step 7 of 9</div>
-    <div class="card-title">Schedule & Logistics</div>
-    <div class="card-desc">Confirm schedule fit before going deeper. Surface blockers now, not at TR.</div>
+<!-- VII SCHEDULE -->
+<div class="sec-card" id="sec-7">
+  <div class="sec-header"><div class="sec-num">VII</div><div class="sec-title">Schedule & Logistics</div><div class="sec-goal">Confirm schedule fit before going deeper. Surface blockers now.</div></div>
+  <div class="sec-body">
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body"><b class="hl">Saturday availability is the most common blocker people hide until after Trial Run.</b> If they hesitate here, ask directly. Better to surface it now than after you've invested time in both sides.</div></details>
 
-    <div class="block block-say" contenteditable="true">"Schedule is Monday to Friday, 9 to 6, and Saturdays 9 to 3."</div>
+    <div class="block block-say" contenteditable="true">"Schedule is Monday to Friday 9 to 6, and Saturdays 9 to 3."</div>
     <div class="block block-say" contenteditable="true">"Appointments are usually within about an hour radius — Naperville, Oak Brook, Aurora, Chicago, Schaumburg."</div>
-    <div class="block block-say" contenteditable="true">"You'll get a company vehicle, gas is covered, and training is paid from day one. Very hands-on — shadowing, roleplay, real situations."</div>
-    <div class="block block-say" contenteditable="true">"Some days are lighter, 2–3 appointments. Busy season it leans heavier. Right now it's busy — which is good, because more appointments means more chances to earn."</div>
-    <div class="block block-ask" contenteditable="true">"Does that schedule work for you?"</div>
+    <div class="block block-say" contenteditable="true">"You'll get a company vehicle, gas is covered, and training is paid from day one."</div>
+    <div class="block block-say" contenteditable="true">"Some days are lighter — 2 to 3 appointments. Busy season it leans heavier."</div>
+    <div class="block block-ask" contenteditable="true">"Does that schedule work for you — and what would you be giving up to make Saturdays work?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">"What would you be giving up" surfaces real conflicts instead of the automatic yes. If they say "not much" without hesitation — clean answer. If they say "usually" or "most weeks" — push back: <b class="hl">"This role requires every Saturday without exception — just want to make sure that's clear."</b></div></details>
+    <div class="block block-flag" contenteditable="true">If they ask about appointment volume: "Right now it's busy — which is good, more appointments means more chances to earn."</div>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">Saturday availability is a common blocker people hide until after TR. If they hesitate here, ask directly: "Is Saturday a hard stop for you?" Better to know now.</div>
-    </div>
-
-    <div class="block block-flag" contenteditable="true">If They Ask About Volume — "It really depends on the season. Right now it's busy — which is good, more appointments means more chances to earn."</div>
-
-    <div class="score-row">
-      <span class="score-label">Logistics</span>
-      <button class="sc" data-sec="logistics" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="logistics" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="logistics" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="logistics" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-logistics" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Any hesitation on Saturdays? Other schedule conflicts?" oninput="autoResize(this)" data-key="logistics"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'logistics','pass')">Pass</button><button onclick="setCheck(this,'logistics','flag')">Flag</button><button onclick="setCheck(this,'logistics','fail')">No</button></div><span class="check-label">Schedule confirmed — Saturday no conditions</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 7: PAY ══ -->
-  <div class="step-card" data-step="7">
-    <div class="card-eyebrow">Step 8 of 9</div>
-    <div class="card-title">Pay & Compensation</div>
-    <div class="card-desc">Tie comp back to the numbers they gave you earlier. Let them confirm alignment — or surface doubt now.</div>
+<!-- VIII PAY -->
+<div class="sec-card" id="sec-8">
+  <div class="sec-header"><div class="sec-num">VIII</div><div class="sec-title">Pay & Compensation</div><div class="sec-goal">Tie comp back to their numbers. Let them confirm alignment — or surface doubt now.</div></div>
+  <div class="sec-body">
+    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">You collected their floor and goal in Step III. <b class="hl">Use those numbers now.</b> If their goal was $80K and the average is $60–70K, name the gap honestly. A candidate who needs convincing about commission upside is not ready for a field role.</div></details>
 
-    <div class="block block-say" contenteditable="true">"So for pay — there's a $900 weekly base, plus 5% commission on every home you visit. You're typically seeing multiple homes a day, so it stacks. Most people in this role land around $60K–$70K. If someone's sharp and consistent — they're hitting $100K to $150K. The appointments are set for you. It really comes down to what you do with them."</div>
+    <div class="block block-say" contenteditable="true">"For pay — there's a $900 weekly base, plus 5% commission on every home you visit. You're typically seeing multiple homes a day, so it stacks. Most people in this role land around $60K–$70K. If someone's sharp and consistent, they're hitting $100K to $150K. The appointments are set for you. It really comes down to what you do with them."</div>
     <div class="block block-ask" contenteditable="true">"Based on the numbers you mentioned earlier — does this structure make sense for where you want to be?"</div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">You already have their floor and goal. If there's a gap — name it: <b class="hl">"You mentioned you want to hit $X — that puts you in the top performer range. What makes you confident you can get there?"</b> Their answer to that is the final conviction test.</div></details>
+    <div class="block block-flag" contenteditable="true">If they hesitate on the commission structure — don't push. A candidate who needs convincing about commission-only upside is not ready for this role.</div>
 
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">You already have their floor and goal from Step 2. If their goal was $80K and the average is $60–70K, they either need to be in the top tier or they'll feel disappointed by month 3. Name the gap if it's there — "you mentioned $80K as your goal, which is definitely achievable here, but it puts you above the average, so it requires consistent performance. Are you okay with that pressure?"</div>
-    </div>
-
-    <div class="block block-flag" contenteditable="true">If they hesitate on the comp structure — don't push. A candidate who needs convincing about commission-only upside is not ready for this role.</div>
-
-    <div class="score-row">
-      <span class="score-label">Pay Reaction</span>
-      <button class="sc" data-sec="pay" data-level="strong" onclick="setScore(this)">✦ Strong</button>
-      <button class="sc" data-sec="pay" data-level="good" onclick="setScore(this)">Good</button>
-      <button class="sc" data-sec="pay" data-level="avg" onclick="setScore(this)">Average</button>
-      <button class="sc" data-sec="pay" data-level="weak" onclick="setScore(this)">Weak</button>
-      <input class="score-note" id="sn-pay" placeholder="Quick note..." oninput="refreshScorecard()">
-    </div>
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="How did they react? Did the numbers align with their goal? Any hesitation?" oninput="autoResize(this)" data-key="pay"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'pay','pass')">Pass</button><button onclick="setCheck(this,'pay','flag')">Flag</button><button onclick="setCheck(this,'pay','fail')">No</button></div><span class="check-label">Comp reaction is confident — aligned with their goal</span></div>
   </div>
+</div>
 
-  <!-- ══ STEP 8: CLOSE + SCORECARD ══ -->
-  <div class="step-card" data-step="8">
-    <div class="card-eyebrow">Step 9 of 9</div>
-    <div class="card-title">Close & Verdict</div>
-    <div class="card-desc">Close the call, score the candidate, make the call.</div>
-
+<!-- IX CLOSE & VERDICT -->
+<div class="sec-card" id="sec-9">
+  <div class="sec-header"><div class="sec-num">IX</div><div class="sec-title">Close & Verdict</div><div class="sec-goal">Close the call, score the candidate, make the call.</div></div>
+  <div class="sec-body">
     <div class="block block-say" contenteditable="true">"What are your thoughts so far? You've probably got other things on the table — what's most important to you in whatever you land on next?"</div>
-
-    <div class="listen-wrap">
-      <button class="listen-toggle" onclick="toggleListen(this)">
-        <span class="listen-toggle-label">👂 Listen For</span>
-        <span class="listen-toggle-icon">▼</span>
-      </button>
-      <div class="listen-body" contenteditable="true">This is the most important listen of the whole call. Are they still aligned? Do they have concerns they haven't raised? Are they selling you on themselves — or genuinely evaluating the role? A candidate who asks a smart question here (about ramp time, team structure, what top performers do differently) is someone who's thinking seriously.</div>
-    </div>
+    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">This is the most important listen of the whole call. Are they still aligned? <b class="hl">A candidate who asks a smart question here is thinking seriously.</b> A candidate with no questions wasn't really evaluating you.</div></details>
 
     <div class="block block-ask" contenteditable="true">"Based on everything we talked about — excitement level, 1 to 10. Be honest with me."</div>
     <div class="block block-ask" contenteditable="true">"Is there anything on your end that would stop this from moving forward?"</div>
-    <div class="block block-say" contenteditable="true">"Perfect. I want to get you in front of the next step as soon as possible — do you have availability in the next couple of hours?"</div>
+    <div class="block block-say" contenteditable="true">"I want to get you in front of the next step as soon as possible — do you have availability in the next couple of hours?"</div>
     <div class="block block-flag" contenteditable="true">Get them scheduled same day. The longer the gap, the lower the show rate.</div>
 
-    <hr class="divider">
+    <hr class="div">
 
-    <!-- FILTER BAR -->
     <div class="filter-bar">
-      <div class="filter-title">First Interview Filter Criteria — tap to mark</div>
+      <div class="filter-title">First interview filter — tap to mark</div>
       <div class="filter-chips">
         <span class="fc" onclick="toggleFc(this)">Applied intentionally</span>
         <span class="fc" onclick="toggleFc(this)">Named real frustration</span>
@@ -734,29 +540,15 @@ SCENARIO 3 — Wrong answer ("I thought it was door-to-door" / "I saw it was ins
       <div class="filter-hint">Green = met · Red = not met · Tap again to clear</div>
     </div>
 
-    <!-- SCORECARD -->
     <div class="sc-grid" id="sc-grid"></div>
     <div class="signal-box" id="signal-box">Score sections as you go — your recommendation will appear here.</div>
 
-    <hr class="divider">
-
-    <!-- NOTES -->
-    <div class="q-label">Candidate Notes</div>
-    <div class="notes-grid" style="margin-top:.5rem">
-      <div class="nf">
-        <label>Candidate Name</label>
-        <input type="text" id="n-name" placeholder="Full name">
-      </div>
-      <div class="nf">
-        <label>Date</label>
-        <input type="text" id="n-date" placeholder="e.g. April 28, 2026">
-      </div>
-      <div class="nf">
-        <label>Current Role</label>
-        <input type="text" id="n-role" placeholder="What they're doing now">
-      </div>
-      <div class="nf">
-        <label>Motivation</label>
+    <hr class="div">
+    <div class="notes-grid">
+      <div class="nf"><label>Candidate name</label><input type="text" id="n-name" placeholder="Full name"/></div>
+      <div class="nf"><label>Date</label><input type="text" id="n-date" placeholder="e.g. April 28, 2026"/></div>
+      <div class="nf"><label>Current role</label><input type="text" id="n-role" placeholder="What they're doing now"/></div>
+      <div class="nf"><label>Motivation</label>
         <select id="n-motivation">
           <option value="">— Select —</option>
           <option>I Want Growth</option>
@@ -765,34 +557,16 @@ SCENARIO 3 — Wrong answer ("I thought it was door-to-door" / "I saw it was ins
           <option>Mixed / Unclear</option>
         </select>
       </div>
-      <div class="nf">
-        <label>Last Year's Earnings</label>
-        <input type="text" id="n-income-past" placeholder="e.g. $45,000">
-      </div>
-      <div class="nf">
-        <label>Income Goal</label>
-        <input type="text" id="n-income-goal" placeholder="e.g. $80K / $100K+">
-      </div>
-      <div class="nf full">
-        <label>Value Prop Check + Behavioral Notes</label>
-        <textarea id="n-behavioral" rows="3" placeholder="Did they retain the insurance angle? Story quality, roleplay highlights..."></textarea>
-      </div>
-      <div class="nf full">
-        <label>Red Flags / Additional Notes</label>
-        <textarea id="n-extra" rows="2" placeholder="Anything worth capturing before you forget..."></textarea>
-      </div>
-      <div class="nf">
-        <label>Excitement Rating (1–10)</label>
+      <div class="nf"><label>Last year's earnings</label><input type="text" id="n-income-past" placeholder="e.g. $45,000"/></div>
+      <div class="nf"><label>Income goal</label><input type="text" id="n-income-goal" placeholder="e.g. $80K / $100K+"/></div>
+      <div class="nf full"><label>Value prop check + behavioral notes</label><textarea id="n-behavioral" rows="3" placeholder="Did they retain the insurance angle? Story quality, roleplay highlights..."></textarea></div>
+      <div class="nf full"><label>Red flags / additional notes</label><textarea id="n-extra" rows="2" placeholder="Anything worth capturing before you forget..."></textarea></div>
+      <div class="nf"><label>Excitement rating (1–10)</label>
         <div class="rating-row">
-          <button class="rb" onclick="setRating(1)">1</button><button class="rb" onclick="setRating(2)">2</button>
-          <button class="rb" onclick="setRating(3)">3</button><button class="rb" onclick="setRating(4)">4</button>
-          <button class="rb" onclick="setRating(5)">5</button><button class="rb" onclick="setRating(6)">6</button>
-          <button class="rb" onclick="setRating(7)">7</button><button class="rb" onclick="setRating(8)">8</button>
-          <button class="rb" onclick="setRating(9)">9</button><button class="rb" onclick="setRating(10)">10</button>
+          <button class="rb" onclick="setRating(1)">1</button><button class="rb" onclick="setRating(2)">2</button><button class="rb" onclick="setRating(3)">3</button><button class="rb" onclick="setRating(4)">4</button><button class="rb" onclick="setRating(5)">5</button><button class="rb" onclick="setRating(6)">6</button><button class="rb" onclick="setRating(7)">7</button><button class="rb" onclick="setRating(8)">8</button><button class="rb" onclick="setRating(9)">9</button><button class="rb" onclick="setRating(10)">10</button>
         </div>
       </div>
-      <div class="nf">
-        <label>Verdict</label>
+      <div class="nf"><label>Verdict</label>
         <div class="vrow">
           <button class="vb vp" onclick="setVerdict('Pass to TR',this)">✓ Pass to TR</button>
           <button class="vb vh" onclick="setVerdict('Follow Up',this)">⏸ Follow Up</button>
@@ -801,215 +575,187 @@ SCENARIO 3 — Wrong answer ("I thought it was door-to-door" / "I saw it was ins
       </div>
     </div>
 
-    <hr class="divider">
+    <hr class="div">
     <button class="gen-btn" onclick="generateSummary()">Generate Summary →</button>
     <div class="summ-box" id="summ-box"></div>
-    <button class="copy-btn" id="copy-btn" onclick="copySummary()">Copy to Clipboard</button>
+    <button class="copy-btn" id="copy-btn" onclick="copySummary()">Copy to clipboard</button>
   </div>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn" onclick="prevSection()" id="btn-prev" style="display:none">← Back</button>
+  <button class="nav-btn primary" onclick="nextSection()" id="btn-next">Begin →</button>
+</div>
 
 </main>
-
-<!-- BOTTOM NAV -->
-<footer class="bottom-nav">
-  <div class="nav-info">
-    <div class="nav-step-num" id="nav-num">Step 1 of 9</div>
-    <div class="nav-step-name" id="nav-name">Introduction</div>
-  </div>
-  <div class="nav-btns">
-    <button class="btn-back" id="btn-back" onclick="prevStep()" disabled>← Back</button>
-    <button class="btn-next" id="btn-next" onclick="nextStep()">Next <span class="arr">→</span></button>
-  </div>
-</footer>
+</div>
 
 <script>
-(function(){
+const sections=['sec-0','sec-1','sec-2','sec-3','sec-4','sec-5','sec-6','sec-7','sec-8','sec-9'];
+const navItems=document.querySelectorAll('.sb-item');
+let current=0;
+const checkState={};
+let currentRating=null;
+let currentVerdict=null;
+let cheatVisible=false;
 
-var STEPS=[
-  {id:'intro',    label:'Introduction'},
-  {id:'history',  label:'Work History'},
-  {id:'wants',    label:'What They Want'},
-  {id:'overview', label:'Company Overview'},
-  {id:'behavioral',label:'Behavioral'},
-  {id:'roleplay', label:'Roleplay'},
-  {id:'logistics',label:'Schedule'},
-  {id:'pay',      label:'Pay & Comp'},
-  {id:'close',    label:'Close & Verdict'}
+const checkMap=[
+  {key:'intro',label:'Applied with intention — honest'},
+  {key:'history',label:'Specific stories — owns frustration'},
+  {key:'wants',label:'Clear floor + goal — conviction'},
+  {key:'overview',label:'Retained the insurance model'},
+  {key:'behavioral',label:'Instinct, rapport, resilience'},
+  {key:'roleplay',label:'Handled 2+ objections'},
+  {key:'logistics',label:'Schedule confirmed — no conditions'},
+  {key:'pay',label:'Comp reaction confident'},
 ];
 
-var SC_LABELS={intro:'Intro',history:'Work History',wants:'What They Want',overview:'Value Prop',behavioral:'Behavioral',roleplay:'Objection Handling',logistics:'Schedule Fit',pay:'Comp Reaction'};
-var W={strong:4,good:3,avg:2,weak:1};
-var scores={};
-var currentStep=0;
-var currentRating=null;
-var currentVerdict=null;
-var cheatVisible=false;
+function getName(){return document.getElementById('input-candidate').value.trim()||'___';}
+function getRecruiter(){return document.getElementById('input-recruiter').value.trim()||'___';}
 
-// Build pills
-var nav=document.getElementById('step-nav');
-STEPS.forEach(function(s,i){
-  var btn=document.createElement('button');
-  btn.className='step-pip'+(i===0?' active':'');
-  btn.id='pip-'+i;
-  btn.innerHTML='<span class="step-num">'+(i+1)+'</span> '+s.label;
-  btn.onclick=(function(idx){return function(){goToStep(idx)};})(i);
-  nav.appendChild(btn);
-});
-
-function goToStep(idx){
-  if(idx<0||idx>=STEPS.length)return;
-  var old=document.querySelector('.step-card.active');
-  if(old)old.classList.remove('active');
-  var oldPip=document.getElementById('pip-'+currentStep);
-  if(oldPip&&currentStep!==idx){oldPip.classList.remove('active');if(currentStep<STEPS.length-1)oldPip.classList.add('done');}
-  currentStep=idx;
-  var card=document.querySelector('[data-step="'+idx+'"]');
-  if(card){card.classList.add('active');}
-  window.scrollTo(0,0);
-  var newPip=document.getElementById('pip-'+idx);
-  if(newPip){newPip.classList.remove('done');newPip.classList.add('active');}
-  document.getElementById('nav-num').textContent='Step '+(idx+1)+' of '+STEPS.length;
-  document.getElementById('nav-name').textContent=STEPS[idx].label;
-  document.getElementById('btn-back').disabled=idx===0;
-  var nextBtn=document.getElementById('btn-next');
-  nextBtn.innerHTML=idx===STEPS.length-1?'Done ✓':'Next <span class="arr">→</span>';
-  document.getElementById('prog').style.width=(idx/(STEPS.length-1)*100)+'%';
-  if(idx===STEPS.length-1)refreshScorecard();
+function updateNames(){
+  const cn=getName(),rn=getRecruiter();
+  document.querySelectorAll('.cn').forEach(el=>{if(!el.isContentEditable||!el.dataset.edited)el.textContent=cn;});
+  document.querySelectorAll('.rn').forEach(el=>{if(!el.isContentEditable||!el.dataset.edited)el.textContent=rn;});
 }
 
-window.nextStep=function(){goToStep(currentStep+1);};
-window.prevStep=function(){goToStep(currentStep-1);};
+function goTo(idx){
+  document.getElementById(sections[current]).classList.remove('visible');
+  navItems[current].classList.remove('active');
+  current=idx;
+  document.getElementById(sections[current]).classList.add('visible');
+  navItems[current].classList.add('active');
+  document.getElementById('btn-prev').style.display=current===0?'none':'inline-block';
+  const nb=document.getElementById('btn-next');
+  nb.textContent=current===sections.length-1?'Done':'Next →';
+  nb.className='nav-btn'+(current<sections.length-1?' primary':'');
+  if(current===sections.length-1)refreshScorecard();
+  window.scrollTo(0,0);
+}
 
-// Cheat panel
-window.toggleCheat=function(){
+function nextSection(){if(current<sections.length-1)goTo(current+1);}
+function prevSection(){if(current>0)goTo(current-1);}
+
+function toggleCheat(){
   cheatVisible=!cheatVisible;
   document.getElementById('cheat-panel').classList.toggle('visible',cheatVisible);
-  document.getElementById('cheat-btn').classList.toggle('on',cheatVisible);
-};
+  document.getElementById('cheat-btn-1').classList.toggle('on',cheatVisible);
+  document.getElementById('cheat-btn-1').textContent=cheatVisible?'⚡ Hide Cheat Codes':'⚡ Cheat Codes — strong signals & red flags';
+}
 
-// Name sync
-window.syncNames=function(){
-  var rn=document.getElementById('recruiter-name').value||'[Recruiter]';
-  var cn=document.getElementById('candidate-name').value||'[Name]';
-  document.querySelectorAll('.rname').forEach(function(el){el.textContent=rn;});
-  document.querySelectorAll('.cname').forEach(function(el){el.textContent=cn;});
-  document.getElementById('tb-r').textContent=rn==='[Recruiter]'?'—':rn;
-  document.getElementById('tb-c').textContent=cn==='[Name]'?'—':cn;
-};
+function setCheck(btn,key,val){
+  const row=btn.closest('.check-row');
+  row.querySelectorAll('.check-toggle button').forEach(b=>{b.className='';});
+  if(checkState[key]===val){checkState[key]=null;}
+  else{checkState[key]=val;btn.className=val;}
+  updateScore();
+}
 
-// Listen toggle
-window.toggleListen=function(btn){
-  var body=btn.nextElementSibling;
-  var icon=btn.querySelector('.listen-toggle-icon');
-  var isOpen=body.classList.toggle('open');
-  icon.classList.toggle('open',isOpen);
-};
+function updateScore(){
+  const total=checkMap.length;
+  const passed=checkMap.filter(c=>checkState[c.key]==='pass').length;
+  const pct=Math.round((passed/total)*100);
+  document.getElementById('sidebar-score').textContent=passed+' / '+total;
+  document.getElementById('sidebar-fill').style.width=pct+'%';
+}
 
-// Scoring
-window.setScore=function(btn){
-  var sec=btn.dataset.sec;
-  var level=btn.dataset.level;
-  scores[sec]=level;
-  btn.closest('.score-row').querySelectorAll('.sc').forEach(function(c){c.className='sc';});
-  btn.classList.add('s-'+level);
-  refreshScorecard();
-};
-
-window.refreshScorecard=function(){
-  var grid=document.getElementById('sc-grid');
+function refreshScorecard(){
+  const grid=document.getElementById('sc-grid');
   if(!grid)return;
   grid.innerHTML='';
-  var total=0,count=0;
-  var secs=Object.keys(SC_LABELS);
-  secs.forEach(function(s){
-    var cell=document.createElement('div');
+  checkMap.forEach(c=>{
+    const val=checkState[c.key];
+    let cls='',label='—';
+    if(val==='pass'){cls='cv-p';label='Pass';}
+    else if(val==='fail'){cls='cv-f';label='No';}
+    else if(val==='flag'){cls='cv-g';label='Flag';}
+    const note=document.querySelector('[data-key="'+c.key+'"]');
+    const noteVal=note&&note.value?note.value.substring(0,60):'';
+    const cell=document.createElement('div');
     cell.className='sc-cell';
-    var sc=scores[s];
-    var cls=sc?{strong:'cv-s',good:'cv-g',avg:'cv-a',weak:'cv-w'}[sc]:'';
-    var label=sc?{strong:'Strong',good:'Good',avg:'Average',weak:'Weak'}[sc]:'—';
-    var note=document.getElementById('sn-'+s)?document.getElementById('sn-'+s).value:'';
-    cell.innerHTML='<div class="sc-cell-label">'+SC_LABELS[s]+'</div><div class="sc-cell-val '+cls+'">'+label+'</div>'+(note?'<div class="sc-cell-note">'+note+'</div>':'');
+    cell.innerHTML='<div class="sc-cell-label">'+c.label+'</div><div class="sc-cell-val '+cls+'">'+label+'</div>'+(noteVal?'<div class="sc-cell-note">'+noteVal+'</div>':'');
     grid.appendChild(cell);
-    if(sc){total+=W[sc];count++;}
   });
-  var sig=document.getElementById('signal-box');
+  const passes=checkMap.filter(c=>checkState[c.key]==='pass').length;
+  const fails=checkMap.filter(c=>checkState[c.key]==='fail').length;
+  const total=checkMap.length;
+  const pct=Math.round((passes/total)*100);
+  const sig=document.getElementById('signal-box');
   if(!sig)return;
-  if(!count){sig.textContent='Score sections as you go — your recommendation will appear here.';sig.style.color='var(--ink3)';return;}
-  var avg=total/count;
-  var rec,col;
-  if(avg>=3.5){rec='✦ Strong Pass — Move to Trial Run. Specific stories, retained the value prop, handled pressure well.';col='var(--green)';}
-  else if(avg>=2.75){rec='→ Good Pass — Worth advancing. A few soft spots but overall solid. Coach on weak areas before TR.';col='var(--sky)';}
-  else if(avg>=2.0){rec='⏸ Conditional — Needs a follow-up call before committing to TR. Specific gaps need addressing.';col='var(--amber)';}
-  else{rec='✕ Decline — Too many weak signals. Not ready for a commission-based field role at this stage.';col='var(--red)';}
-  sig.textContent=rec;sig.style.color=col;
-};
+  if(passes===0&&fails===0){sig.textContent='Score sections as you go — your recommendation will appear here.';sig.style.color='var(--ink3)';return;}
+  if(pct>=75){sig.textContent='✦ Strong Pass — Move to Trial Run. Specific stories, retained the value prop, handled pressure well.';sig.style.color='var(--green)';}
+  else if(pct>=55){sig.textContent='→ Good Pass — Worth advancing. A few soft spots but overall solid.';sig.style.color='var(--blue)';}
+  else if(pct>=35){sig.textContent='⏸ Conditional — Needs a follow-up call before committing to TR.';sig.style.color='var(--amber)';}
+  else{sig.textContent='✕ Decline — Too many weak signals. Not ready for a commission-based field role.';sig.style.color='var(--red)';}
+}
 
-// Filter chips
-window.toggleFc=function(c){
+function toggleFc(c){
   if(c.classList.contains('met')){c.classList.remove('met');c.classList.add('fail');}
   else if(c.classList.contains('fail')){c.classList.remove('fail');}
   else{c.classList.add('met');}
-};
+}
 
-// Rating
-window.setRating=function(n){
+function setRating(n){
   currentRating=n;
-  document.querySelectorAll('.rb').forEach(function(b,i){b.classList.toggle('sel',i+1===n);});
-};
+  document.querySelectorAll('.rb').forEach((b,i)=>{b.classList.toggle('sel',i+1===n);});
+}
 
-// Verdict
-window.setVerdict=function(v,btn){
+function setVerdict(v,btn){
   currentVerdict=v;
-  document.querySelectorAll('.vb').forEach(function(b){b.classList.remove('sel');});
+  document.querySelectorAll('.vb').forEach(b=>{b.classList.remove('sel');});
   btn.classList.add('sel');
-};
+}
 
-// Summary
-window.generateSummary=function(){
-  var recruiter=document.getElementById('recruiter-name').value||'—';
-  var candidate=document.getElementById('candidate-name').value||document.getElementById('n-name').value||'—';
-  var date=document.getElementById('n-date').value||new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  var secs=Object.keys(SC_LABELS);
-  var scoreLines='';
-  secs.forEach(function(s){
-    var sc=scores[s]?{strong:'Strong',good:'Good',avg:'Average',weak:'Weak'}[scores[s]]:'—';
-    var note=document.getElementById('sn-'+s)?document.getElementById('sn-'+s).value:'';
-    scoreLines+='  '+SC_LABELS[s]+': '+sc+(note?' — '+note:'')+'\n';
+function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
+
+function generateSummary(){
+  const recruiter=getRecruiter();
+  const candidate=getName()||document.getElementById('n-name').value||'—';
+  const date=document.getElementById('input-date').value||document.getElementById('n-date').value||new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const source=document.getElementById('input-source').value||'—';
+  let scoreLines='';
+  checkMap.forEach(c=>{
+    const val=checkState[c.key];
+    const label=val==='pass'?'Pass':val==='fail'?'No':val==='flag'?'Flag':'—';
+    const note=document.querySelector('[data-key="'+c.key+'"]');
+    const noteVal=note&&note.value?note.value.trim():'';
+    scoreLines+='  '+c.label+': '+label+(noteVal?' — '+noteVal:'')+'\n';
   });
-  var fcMet=[],fcFail=[];
-  document.querySelectorAll('.fc').forEach(function(c){
+  const fcMet=[],fcFail=[];
+  document.querySelectorAll('.fc').forEach(c=>{
     if(c.classList.contains('met'))fcMet.push(c.textContent);
     else if(c.classList.contains('fail'))fcFail.push(c.textContent);
   });
-  var out='EXTERIOR DESIGN SPECIALIST — CANDIDATE SUMMARY\n';
-  out+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
-  out+='Interviewer: '+recruiter+'\nCandidate: '+candidate+'\nDate: '+date+'\n\n';
+  let out='EXTERIOR DESIGN SPECIALIST — CANDIDATE SUMMARY\n';
+  out+='━'.repeat(46)+'\n\n';
+  out+='Interviewer: '+recruiter+'\nCandidate: '+candidate+'\nDate: '+date+'\nSource: '+source+'\n\n';
   out+='BACKGROUND\n';
   out+='Current Role: '+(document.getElementById('n-role').value||'—')+'\n';
   out+='Motivation: '+(document.getElementById('n-motivation').value||'—')+'\n';
   out+='Last Year Earnings: '+(document.getElementById('n-income-past').value||'—')+'\n';
   out+='Income Goal: '+(document.getElementById('n-income-goal').value||'—')+'\n\n';
   out+='SECTION SCORES\n'+scoreLines+'\n';
-  if(fcMet.length)out+='CRITERIA MET\n'+fcMet.map(function(x){return'  ✓ '+x;}).join('\n')+'\n\n';
-  if(fcFail.length)out+='CRITERIA NOT MET\n'+fcFail.map(function(x){return'  ✕ '+x;}).join('\n')+'\n\n';
+  if(fcMet.length)out+='CRITERIA MET\n'+fcMet.map(x=>'  ✓ '+x).join('\n')+'\n\n';
+  if(fcFail.length)out+='CRITERIA NOT MET\n'+fcFail.map(x=>'  ✕ '+x).join('\n')+'\n\n';
   out+='NOTES\n'+(document.getElementById('n-behavioral').value||'—')+'\n\n';
   out+='RED FLAGS / ADDITIONAL\n'+(document.getElementById('n-extra').value||'—')+'\n\n';
-  out+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  out+='━'.repeat(46)+'\n';
   out+='EXCITEMENT: '+(currentRating?currentRating+'/10':'—')+'  |  VERDICT: '+(currentVerdict||'—');
-  var box=document.getElementById('summ-box');
-  box.textContent=out;box.style.display='block';
+  const box=document.getElementById('summ-box');
+  box.textContent=out;
+  box.style.display='block';
   document.getElementById('copy-btn').style.display='inline-block';
-};
+}
 
-window.copySummary=function(){
-  navigator.clipboard.writeText(document.getElementById('summ-box').textContent).then(function(){
-    var btn=document.getElementById('copy-btn');
+function copySummary(){
+  navigator.clipboard.writeText(document.getElementById('summ-box').textContent).then(()=>{
+    const btn=document.getElementById('copy-btn');
     btn.textContent='Copied!';
-    setTimeout(function(){btn.textContent='Copy to Clipboard';},2000);
+    setTimeout(()=>{btn.textContent='Copy to clipboard';},2000);
   });
-};
+}
 
-goToStep(0);
-})();
+goTo(0);
 </script>
 </body>
 </html>
