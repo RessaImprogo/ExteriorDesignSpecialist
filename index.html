@@ -10,12 +10,11 @@
   --bg:#F7F4EE;--surface:#FFFFFF;--surface2:#F0EDE6;--surface3:#EAE6DF;
   --ink:#1A1916;--ink2:#4A4640;--ink3:#8A857C;
   --accent:#C4531A;--accent2:#E8794A;
-  --green:#1F7A4A;--green-bg:#EAF4EE;--green-border:rgba(31,122,74,.2);
-  --red:#B03A2A;--red-bg:#FDEAEA;--red-border:rgba(176,58,42,.2);
+  --green:#1F7A4A;--green-bg:#EAF4EE;--green-border:rgba(31,122,74,.22);
+  --red:#B03A2A;--red-bg:#FDEAEA;--red-border:rgba(176,58,42,.22);
   --amber:#9A6010;--amber-bg:#FEF3E2;--amber-border:rgba(154,96,16,.22);
-  --purple:#5B3B9E;--purple-bg:#F0ECFC;--purple-border:rgba(91,59,158,.2);
-  --blue:#2A5F95;--blue-bg:#EAF2FC;--blue-border:rgba(42,95,149,.2);
-  --gold:#9B6E20;--gold-bg:rgba(155,110,32,.07);--gold-border:rgba(155,110,32,.22);
+  --purple:#5B3B9E;--purple-bg:#F0ECFC;--purple-border:rgba(91,59,158,.22);
+  --blue:#2A5F95;--blue-bg:#EAF2FC;--blue-border:rgba(42,95,149,.22);
   --border:#DDD8D0;--border2:#E8E4DF;
   --shadow:0 1px 3px rgba(28,25,23,.06);
   --shadow-md:0 4px 12px rgba(28,25,23,.07);
@@ -23,231 +22,256 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-font-smoothing:antialiased}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.6}
-.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
 
 /* SIDEBAR */
-.sidebar{background:var(--ink);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:1.75rem 1.25rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent}
+.sidebar{background:var(--ink);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:1.5rem 1.1rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent}
 .sidebar::-webkit-scrollbar{width:4px}
 .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
-.sb-logo{font-family:'DM Serif Display',serif;font-size:17px;color:#fff;line-height:1.2;margin-bottom:3px}
-.sb-role{font-size:10px;color:#6E6A62;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.75rem}
-.sb-section{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#6E6A62;margin-bottom:5px;margin-top:1.1rem}
-.sb-item{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:6px;cursor:pointer;font-size:12px;color:#B8B3A8;transition:all .15s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-logo{font-family:'DM Serif Display',serif;font-size:16px;color:#fff;line-height:1.2;margin-bottom:3px}
+.sb-role{font-size:9px;color:#6E6A62;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.5rem}
+.sb-section{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#6E6A62;margin-bottom:5px;margin-top:1rem}
+.sb-item{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:11.5px;color:#B8B3A8;transition:all .15s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left}
 .sb-item:hover{background:rgba(255,255,255,.07);color:#fff}
-.sb-item.active{background:rgba(196,83,26,.25);color:#E8794A;border:1px solid rgba(196,83,26,.3)}
+.sb-item.active{background:rgba(196,83,26,.22);color:#E8794A;border:1px solid rgba(196,83,26,.28)}
 .sb-dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0;opacity:.5}
 .sb-item.active .sb-dot{opacity:1}
 .sb-num{font-size:9px;opacity:.35;margin-left:auto;flex-shrink:0}
-.sb-footer{margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.08)}
-.score-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 13px}
+.sb-footer{margin-top:auto;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.08)}
+.score-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:10px 12px}
 .score-pill-label{color:#6E6A62;font-size:9px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
-.score-pill-val{font-size:19px;font-family:'DM Serif Display',serif;color:#fff}
-.score-track{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:7px;overflow:hidden}
+.score-pill-val{font-size:18px;font-family:'DM Serif Display',serif;color:#fff}
+.score-track{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:6px;overflow:hidden}
 .score-fill{height:100%;border-radius:2px;background:var(--accent2);transition:width .4s}
 
 /* MAIN */
-.main{padding:2.5rem 3rem;max-width:860px}
-
-/* SECTION CARD */
-.sec-card{background:var(--surface);border-radius:14px;border:1px solid var(--border);margin-bottom:1.5rem;overflow:hidden;display:none}
-.sec-card.visible{display:block}
-.sec-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;gap:12px}
-.sec-num{width:26px;height:26px;border-radius:50%;background:rgba(196,83,26,.12);border:1px solid rgba(196,83,26,.25);color:var(--accent);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.sec-title{font-family:'DM Serif Display',serif;font-size:19px;color:var(--ink)}
-.sec-goal{font-size:11px;color:var(--ink3);margin-left:auto;text-align:right;max-width:220px;line-height:1.4;font-style:italic}
-.sec-body{padding:1.5rem}
+.main{padding:2rem 2.5rem;min-width:0}
 
 /* SETUP */
 .setup-card{background:var(--ink);border-radius:14px;padding:2rem;margin-bottom:1.5rem;display:none}
 .setup-card.visible{display:block}
-.setup-card h1{font-family:'DM Serif Display',serif;font-size:26px;color:#fff;margin-bottom:4px}
-.setup-card>p{font-size:13px;color:#6E6A62;margin-bottom:1.5rem}
-.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
-.setup-field label{display:block;font-size:10px;color:#9A9589;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
-.setup-field input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:#fff;outline:none;transition:border-color .15s}
+.setup-card h1{font-family:'DM Serif Display',serif;font-size:24px;color:#fff;margin-bottom:4px}
+.setup-card>p{font-size:12px;color:#6E6A62;margin-bottom:1.5rem}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
+.setup-field label{display:block;font-size:9px;color:#9A9589;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.setup-field input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:8px 11px;font-family:'DM Sans',sans-serif;font-size:13px;color:#fff;outline:none;transition:border-color .15s}
 .setup-field input:focus{border-color:var(--accent2)}
 .setup-field input::placeholder{color:#6E6A62}
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px}
-.stat-box-val{font-size:16px;font-family:'DM Serif Display',serif;color:#fff}
-.stat-box-label{font-size:10px;color:#6E6A62;margin-top:2px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:10px 12px}
+.stat-box-val{font-size:15px;font-family:'DM Serif Display',serif;color:#fff}
+.stat-box-label{font-size:9px;color:#6E6A62;margin-top:2px}
+.save-indicator{font-size:10px;color:#6E6A62;margin-top:.75rem;font-style:italic;text-align:right;min-height:16px}
+.save-indicator.saved{color:#4A9B6F}
 
-/* CHEAT PANEL */
-.cheat-panel{background:var(--surface);border:1px solid var(--amber-border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:none;box-shadow:var(--shadow-md)}
-.cheat-panel.visible{display:block}
-.cheat-header{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
-.cheat-header::after{content:'';flex:1;height:1px;background:var(--amber-border)}
-.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cheat-col{background:var(--surface2);border-radius:8px;padding:.9rem 1rem}
-.cheat-col-title{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
-.cheat-col.good .cheat-col-title{color:var(--green)}
-.cheat-col.bad .cheat-col-title{color:var(--red)}
-.cheat-item{font-size:12px;color:var(--ink2);padding:3px 0 3px 16px;position:relative;line-height:1.45;margin-bottom:1px}
-.cheat-item::before{position:absolute;left:0;font-size:9px;top:5px}
-.cheat-col.good .cheat-item::before{content:'✦';color:var(--green)}
-.cheat-col.bad .cheat-item::before{content:'⚑';color:var(--red)}
+/* SECTION CARD */
+.sec-card{background:var(--surface);border-radius:14px;border:1px solid var(--border);margin-bottom:1.5rem;overflow:hidden;display:none}
+.sec-card.visible{display:block}
+.sec-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;gap:10px}
+.sec-num{width:24px;height:24px;border-radius:50%;background:rgba(196,83,26,.1);border:1px solid rgba(196,83,26,.22);color:var(--accent);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--ink)}
+.sec-timing{font-size:10px;color:var(--ink3);margin-left:auto;background:var(--surface3);border:1px solid var(--border);border-radius:20px;padding:2px 9px;white-space:nowrap}
 
-/* TOGGLE DETAIL */
-.toggle-detail{margin-bottom:10px}
-.toggle-detail summary{font-size:11px;font-weight:500;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;border:1px solid var(--border);color:var(--ink3);user-select:none;background:var(--surface2)}
-.toggle-detail summary::-webkit-details-marker{display:none}
-.toggle-detail summary::before{content:'▸';font-size:9px;transition:transform .15s}
-.toggle-detail[open] summary::before{transform:rotate(90deg)}
-.toggle-detail.amber summary{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
-.toggle-detail.amber summary::before{color:var(--amber)}
-.toggle-detail.green summary{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
-.toggle-detail.green summary::before{color:var(--green)}
-.toggle-detail.purple summary{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple)}
-.toggle-detail.purple summary::before{color:var(--purple)}
-.toggle-detail.blue summary{background:var(--blue-bg);border-color:var(--blue-border);color:var(--blue)}
-.toggle-detail.blue summary::before{color:var(--blue)}
-.toggle-detail .detail-body{padding:10px 12px;font-size:12px;color:var(--ink2);line-height:1.55;border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;background:var(--surface)}
-.toggle-detail.amber .detail-body{background:var(--amber-bg);border-color:var(--amber-border)}
-.toggle-detail.green .detail-body{background:var(--green-bg);border-color:var(--green-border)}
-.toggle-detail.purple .detail-body{background:var(--purple-bg);border-color:var(--purple-border)}
-.toggle-detail.blue .detail-body{background:var(--blue-bg);border-color:var(--blue-border)}
+/* 3-COLUMN */
+.col-headers{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border)}
+.col-header{padding:.45rem 1rem;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.col-header:not(:last-child){border-right:1px solid var(--border)}
+.col-header.q{color:var(--accent)}
+.col-header.m{color:var(--blue)}
+.col-header.e{color:var(--red)}
 
-/* SCRIPT BLOCKS */
-.q-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:1.1rem 0 .35rem}
-.block{border-radius:8px;padding:.85rem 1.1rem;margin:.4rem 0;line-height:1.7;font-size:.92rem;position:relative;cursor:text;outline:none;transition:background .15s,border-color .15s}
-.block-say{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:3px solid var(--amber);color:var(--ink)}
-.block-say:hover,.block-say:focus{background:#FEF0D0;border-color:var(--amber)}
-.block-jolt{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:3px solid var(--red);color:var(--ink)}
-.block-jolt:hover,.block-jolt:focus{background:#FBDDDA;border-color:var(--red)}
-.block-ask{background:var(--purple-bg);border:1.5px solid var(--purple-border);color:var(--ink)}
-.block-ask:hover,.block-ask:focus{background:rgba(91,59,158,.1);border-color:var(--purple)}
-.block-flag{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-radius:8px;font-size:.82rem;color:var(--ink2)}
-.block-green{background:var(--green-bg);border:1.5px solid var(--green-border);border-radius:8px;font-size:.82rem;color:var(--ink2)}
-.block-label{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;display:block}
-.block-say .block-label{color:var(--amber)}
-.block-jolt .block-label{color:var(--red)}
-.block-ask .block-label{color:var(--purple)}
-.block-flag .block-label{color:var(--amber)}
-.block-green .block-label{color:var(--green)}
+.question-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border2)}
+.question-row:last-of-type{border-bottom:none}
+.qcol{padding:1rem;min-width:0}
+.qcol:not(:last-child){border-right:1px solid var(--border2)}
+.mid-col{background:rgba(42,95,149,.02)}
+.exit-col{background:rgba(176,58,42,.02)}
 
-.cn{color:var(--accent);font-weight:500}
-.rn{color:var(--blue);font-weight:500}
+/* BLOCKS */
+.q-tag{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.45rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.q-tag.say{color:var(--amber)}
+.q-tag.ask{color:var(--purple)}
+.q-tag.jolt{color:var(--red)}
+.q-tag.context{color:var(--blue)}
+.tag-pill{font-size:8px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:1px 6px;border-radius:20px;border:1px solid}
+.tag-must{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+.tag-deal{background:var(--ink);color:var(--accent2);border-color:rgba(196,83,26,.3)}
 
-/* TAGS */
-.tag-must{font-size:9px;background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);padding:2px 7px;border-radius:20px;font-weight:500}
-.tag-jolt{font-size:9px;background:var(--ink);color:var(--accent2);border:1px solid rgba(196,83,26,.3);padding:2px 7px;border-radius:20px;font-weight:500}
+.block{border-radius:7px;padding:.65rem .85rem;margin:.3rem 0;line-height:1.65;font-size:.88rem;outline:none;transition:all .12s;border:1.5px solid transparent}
+.block[contenteditable="true"]:focus{box-shadow:0 0 0 2px rgba(196,83,26,.18)}
+.block-say{background:var(--amber-bg);border-color:var(--amber-border);border-left:3px solid var(--amber);color:var(--ink)}
+.block-ask{background:var(--purple-bg);border-color:var(--purple-border);color:var(--ink)}
+.block-jolt{background:var(--red-bg);border-color:var(--red-border);border-left:3px solid var(--red);color:var(--ink)}
+.block-context{background:var(--blue-bg);border-color:var(--blue-border);color:var(--ink2);font-size:.85rem;line-height:1.7}
+.block-note{background:var(--surface2);border-color:var(--border);color:var(--ink2);font-size:.82rem}
+.block-reschedule{background:var(--green-bg);border-color:var(--green-border);color:var(--ink2);font-size:.82rem}
 
-/* ROLEPLAY */
-.rp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin:.75rem 0;box-shadow:var(--shadow)}
-.rp-hw-tag{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);background:var(--red-bg);border:1px solid var(--red-border);border-radius:20px;padding:2px 8px;display:inline-block;margin-bottom:.6rem}
-.rp-line{font-family:'DM Serif Display',serif;font-style:italic;font-size:1rem;color:var(--ink);line-height:1.5;margin-bottom:.75rem;cursor:text;outline:none;border-radius:4px;padding:2px 4px}
-.rp-line:hover{background:var(--surface2)}
-.rp-line:focus{background:var(--surface2);box-shadow:0 0 0 2px rgba(196,83,26,.15)}
+.followup-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin:.5rem 0 .2rem}
+.followup{font-size:.82rem;color:var(--ink2);padding:2px 0 2px 14px;position:relative;line-height:1.45;margin-bottom:2px}
+.followup::before{content:'→';position:absolute;left:0;font-size:10px;color:var(--ink3)}
 
-/* DIVIDER */
-hr.div{border:none;border-top:1px solid var(--border);margin:1.1rem 0}
+/* MIDDLE COLUMN */
+.obs-section{margin-bottom:.75rem}
+.obs-section:last-child{margin-bottom:0}
+.obs-title{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem;padding:.2rem .4rem;border-radius:4px;display:inline-block}
+.obs-title.observe{color:var(--blue);background:var(--blue-bg)}
+.obs-title.strong{color:var(--green);background:var(--green-bg)}
+.obs-title.average{color:var(--amber);background:var(--amber-bg)}
+.obs-title.weak{color:var(--red);background:var(--red-bg)}
+.obs-title.listen{color:var(--purple);background:var(--purple-bg)}
+.obs-item{font-size:.78rem;color:var(--ink2);padding:2px 0 2px 14px;position:relative;line-height:1.4;margin-bottom:2px}
+.obs-item::before{position:absolute;left:1px;font-size:9px;top:4px}
+.observe-col .obs-item::before{content:'👁';font-size:8px}
+.strong-col .obs-item::before{content:'✦';color:var(--green)}
+.average-col .obs-item::before{content:'→';color:var(--amber)}
+.weak-col .obs-item::before{content:'⚑';color:var(--red)}
+.listen-col-inner .obs-item::before{content:'👂';font-size:8px}
+.phrase{font-size:.76rem;font-style:italic;color:var(--ink3);padding:3px 7px;background:var(--surface3);border-radius:4px;margin:.2rem 0;display:block;line-height:1.4}
+.phrase.green{background:var(--green-bg);color:var(--green);font-style:normal;font-weight:500}
+.phrase.red{background:var(--red-bg);color:var(--red);font-style:normal}
+.phrase.amber{background:var(--amber-bg);color:var(--amber);font-style:normal}
 
-/* NOTES AREA */
-.notes-area{background:var(--surface2);border-radius:7px;padding:9px 11px;border:1px solid var(--border);margin-top:8px}
-.notes-area-label{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:3px}
-.notes-area textarea{width:100%;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);resize:none;line-height:1.5;min-height:38px}
+/* EXIT */
+.exit-empty{display:flex;align-items:center;justify-content:center;height:100%;min-height:40px;font-size:.72rem;color:var(--border);font-style:italic}
+.exit-speech{background:var(--red-bg);border:1px solid var(--red-border);border-radius:7px;overflow:hidden}
+.exit-header{padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--red);cursor:pointer;display:flex;align-items:center;gap:5px;background:rgba(176,58,42,.1);border-bottom:1px solid var(--red-border);user-select:none}
+.exit-header::before{content:'▸';font-size:8px;transition:transform .15s}
+.exit-speech.open .exit-header::before{transform:rotate(90deg)}
+.exit-body{display:none;padding:9px 11px;font-size:.8rem;color:#8B2020;line-height:1.65;font-family:'DM Serif Display',serif;font-style:italic}
+.exit-speech.open .exit-body{display:block}
+.exit-hint{font-size:.7rem;color:var(--ink3);font-style:italic;margin-top:.4rem;line-height:1.4}
+
+/* NOTES ROW */
+.notes-row{padding:.65rem 1rem;border-top:1px solid var(--border2);background:var(--surface2);display:grid;grid-template-columns:2fr 1fr;gap:1rem;align-items:center}
+.notes-area{background:var(--surface);border-radius:6px;padding:6px 9px;border:1px solid var(--border)}
+.notes-area-label{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:2px}
+.notes-area textarea{width:100%;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:11.5px;color:var(--ink);resize:none;line-height:1.5;min-height:32px}
 .notes-area textarea::placeholder{color:var(--ink3)}
-
-/* CHECK ROW */
-.check-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.check-row{display:flex;align-items:center;gap:8px}
 .check-toggle{display:flex;border-radius:5px;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
-.check-toggle button{padding:4px 11px;font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:none;color:var(--ink3);transition:all .15s}
+.check-toggle button{padding:3px 10px;font-size:10px;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:none;color:var(--ink3);transition:all .12s}
 .check-toggle button.pass{background:var(--green-bg);color:var(--green);font-weight:500}
 .check-toggle button.fail{background:var(--red-bg);color:var(--red);font-weight:500}
 .check-toggle button.flag{background:var(--amber-bg);color:var(--amber);font-weight:500}
-.check-label{font-size:11px;color:var(--ink3)}
+.check-label{font-size:10px;color:var(--ink3)}
 
-/* FILTER CHIPS */
-.filter-bar{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem}
-.filter-title{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.65rem}
-.filter-chips{display:flex;flex-wrap:wrap;gap:.45rem}
-.fc{font-size:.78rem;font-weight:500;padding:.3rem .7rem;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--ink3);cursor:pointer;transition:all .15s;user-select:none}
+/* RESCHEDULE TOGGLE */
+.toggle-detail{margin-bottom:.75rem}
+.toggle-detail summary{font-size:11px;font-weight:500;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;border:1px solid var(--green-border);color:var(--green);user-select:none;background:var(--green-bg)}
+.toggle-detail summary::-webkit-details-marker{display:none}
+.toggle-detail summary::before{content:'▸';font-size:9px;transition:transform .15s}
+.toggle-detail[open] summary::before{transform:rotate(90deg)}
+.toggle-detail .detail-body{padding:10px 12px;font-size:12px;color:var(--ink2);line-height:1.55;border:1px solid var(--green-border);border-top:none;border-radius:0 0 6px 6px;background:var(--green-bg)}
+
+/* ROLEPLAY SECTION */
+.rp-toolbar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;border-bottom:1px solid var(--border);background:var(--surface2)}
+.rp-toolbar-hint{font-size:11px;color:var(--ink3);font-style:italic}
+.add-rp-btn{padding:.35rem .85rem;background:var(--ink);border:none;border-radius:20px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .12s}
+.add-rp-btn:hover{background:var(--accent)}
+
+.rp-row{display:grid;grid-template-columns:28px 1fr 1fr 1fr;border-bottom:1px solid var(--border2);transition:background .15s;position:relative}
+.rp-row:last-of-type{border-bottom:none}
+.rp-row.dragging{opacity:.4;background:var(--surface2)}
+.rp-row.drag-over{background:rgba(196,83,26,.05);border-top:2px solid var(--accent)}
+
+.drag-handle{display:flex;align-items:center;justify-content:center;cursor:grab;color:var(--ink3);font-size:14px;background:var(--surface2);border-right:1px solid var(--border2);padding:0 6px;user-select:none}
+.drag-handle:active{cursor:grabbing}
+
+.rp-qcol{padding:.85rem .9rem;min-width:0}
+.rp-qcol:not(:last-child){border-right:1px solid var(--border2)}
+.rp-mid-col{background:rgba(42,95,149,.02);padding:.85rem .9rem;min-width:0}
+.rp-mid-col:not(:last-child){border-right:1px solid var(--border2)}
+.rp-exit-col{background:rgba(176,58,42,.02);padding:.85rem .9rem;min-width:0;position:relative}
+
+.delete-btn{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;border:1px solid var(--red-border);background:var(--red-bg);color:var(--red);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;font-family:'DM Sans',sans-serif;line-height:1}
+.rp-row:hover .delete-btn{opacity:1}
+
+.rp-col-headers{display:grid;grid-template-columns:28px 1fr 1fr 1fr;border-bottom:1px solid var(--border)}
+.rp-col-header{padding:.45rem .9rem;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.rp-col-header:not(:last-child){border-right:1px solid var(--border)}
+.rp-col-header.q{color:var(--accent)}
+.rp-col-header.m{color:var(--blue)}
+.rp-col-header.e{color:var(--red)}
+
+/* VERDICT */
+.verdict-body{padding:1.25rem 1.5rem}
+.filter-bar{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;margin-bottom:.85rem}
+.filter-title{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.45rem}
+.filter-chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.fc{font-size:.72rem;font-weight:500;padding:.25rem .6rem;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--ink3);cursor:pointer;transition:all .12s;user-select:none}
 .fc:hover{border-color:var(--ink3);color:var(--ink2)}
 .fc.met{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
 .fc.fail{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
-.filter-hint{font-size:.68rem;color:var(--ink3);margin-top:.5rem;font-style:italic}
-
-/* NOTES GRID */
-.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.5rem}
-.nf{display:flex;flex-direction:column;gap:.3rem}
+.filter-hint{font-size:.65rem;color:var(--ink3);margin-top:.35rem;font-style:italic}
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:.75rem}
+.sc-cell{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:.55rem .8rem}
+.sc-cell-label{font-size:.52rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:.2rem}
+.sc-cell-val{font-family:'DM Serif Display',serif;font-size:.92rem;color:var(--ink3)}
+.cv-p{color:var(--green)}.cv-f{color:var(--red)}.cv-g{color:var(--amber)}
+.signal-box{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:.7rem .9rem;font-size:.85rem;color:var(--ink3);margin-bottom:.85rem}
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.75rem}
+.nf{display:flex;flex-direction:column;gap:.2rem}
 .nf.full{grid-column:1/-1}
-.nf label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.nf input,.nf textarea,.nf select{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);outline:none;transition:border-color .15s;width:100%}
+.nf label{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.nf input,.nf textarea,.nf select{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);outline:none;transition:border-color .15s;width:100%}
 .nf input:focus,.nf textarea:focus,.nf select:focus{border-color:var(--accent)}
-.nf textarea{resize:vertical;min-height:56px}
-.rating-row{display:flex;gap:.35rem;flex-wrap:wrap}
-.rb{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--ink3);font-size:.85rem;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.nf textarea{resize:vertical;min-height:48px}
+.rating-row{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.2rem}
+.rb{width:28px;height:28px;border-radius:5px;border:1px solid var(--border);background:var(--surface);color:var(--ink3);font-size:.78rem;cursor:pointer;transition:all .12s;font-family:'DM Sans',sans-serif}
 .rb:hover{border-color:var(--amber);color:var(--amber)}
 .rb.sel{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);font-weight:600}
-.vrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
-.vb{padding:.45rem 1rem;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s}
-.vb:hover{border-color:var(--ink3)}
+.vrow{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem}
+.vb{padding:.38rem .85rem;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .12s}
 .vb.vp{border-color:var(--green);color:var(--green)}.vb.vp.sel{background:var(--green-bg)}
 .vb.vh{border-color:var(--amber);color:var(--amber)}.vb.vh.sel{background:var(--amber-bg)}
 .vb.vd{border-color:var(--red);color:var(--red)}.vb.vd.sel{background:var(--red-bg)}
-
-/* SUMMARY */
-.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
-.sc-cell{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem}
-.sc-cell-label{font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:.25rem}
-.sc-cell-val{font-family:'DM Serif Display',serif;font-size:1rem;font-weight:700;color:var(--ink3)}
-.cv-p{color:var(--green)}.cv-f{color:var(--red)}.cv-g{color:var(--amber)}
-.sc-cell-note{font-size:.7rem;color:var(--ink3);margin-top:.2rem}
-.signal-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;font-size:.9rem;color:var(--ink3);line-height:1.55;margin-bottom:1.25rem}
-.gen-btn{padding:.6rem 1.4rem;background:var(--ink);border:none;border-radius:20px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .15s;margin-bottom:.75rem}
+.gen-btn{padding:.5rem 1.2rem;background:var(--ink);border:none;border-radius:20px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s;margin-bottom:.6rem}
 .gen-btn:hover{background:var(--accent)}
-.summ-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem;font-size:.82rem;color:var(--ink2);line-height:1.75;white-space:pre-wrap;display:none}
-.copy-btn{margin-top:.5rem;padding:.4rem 1rem;background:var(--blue);border:none;border-radius:20px;color:#fff;font-size:.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:none}
-.copy-btn:hover{background:var(--blue)}
+.summ-box{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:.9rem 1rem;font-size:.78rem;color:var(--ink2);line-height:1.75;white-space:pre-wrap;display:none;margin-bottom:.5rem}
+.copy-btn{padding:.38rem .85rem;background:var(--blue);border:none;border-radius:20px;color:#fff;font-size:.72rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:none}
+.copy-btn:hover{opacity:.85}
 
-/* NAV BAR */
+/* NAV */
 .nav-bar{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:1rem}
-.nav-btn{padding:9px 18px;border-radius:8px;border:1px solid var(--border);background:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink2);cursor:pointer;transition:all .15s}
+.nav-btn{padding:8px 16px;border-radius:7px;border:1px solid var(--border);background:none;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink2);cursor:pointer;transition:all .12s}
 .nav-btn:hover{background:var(--surface2)}
 .nav-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nav-btn.primary:hover{background:var(--accent);border-color:var(--accent)}
-.nav-btn:disabled{opacity:.3;cursor:default}
-
-/* CHEAT TOGGLE BTN */
-.cheat-btn{font-size:.75rem;font-weight:500;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:20px;padding:.35rem .9rem;color:var(--amber);cursor:pointer;transition:all .15s;margin-bottom:1.25rem;display:block;width:100%;text-align:left}
-.cheat-btn:hover{background:#FEF0D0}
-.cheat-btn.on{background:var(--amber-bg)}
-
 b.hl{font-weight:600;color:var(--ink)}
 
-@media(max-width:800px){
-  .app{grid-template-columns:1fr}
-  .sidebar{position:static;height:auto}
-  .main{padding:1.5rem}
-  .notes-grid{grid-template-columns:1fr}
-  .cheat-grid{grid-template-columns:1fr}
-  .sc-grid{grid-template-columns:1fr}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}.sidebar{position:static;height:auto}
+  .main{padding:1.25rem}
+  .question-row,.rp-row{grid-template-columns:1fr}
+  .col-headers,.rp-col-headers{display:none}
+  .notes-row{grid-template-columns:1fr}
+  .sc-grid{grid-template-columns:1fr 1fr}
   .setup-grid{grid-template-columns:1fr}
+  .drag-handle{display:none}
+  .rp-row{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div class="app">
 
-<!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="sb-logo">Proliance<br>Interview Guide</div>
   <div class="sb-role">Exterior Design Specialist</div>
   <div class="sb-section">Sections</div>
   <button class="sb-item active" onclick="goTo(0)"><span class="sb-dot"></span>Setup</button>
-  <button class="sb-item" onclick="goTo(1)"><span class="sb-dot"></span>Introduction<span class="sb-num">I</span></button>
+  <button class="sb-item" onclick="goTo(1)"><span class="sb-dot"></span>Intro & Rapport<span class="sb-num">I</span></button>
   <button class="sb-item" onclick="goTo(2)"><span class="sb-dot"></span>Work History<span class="sb-num">II</span></button>
-  <button class="sb-item" onclick="goTo(3)"><span class="sb-dot"></span>What They Want<span class="sb-num">III</span></button>
+  <button class="sb-item" onclick="goTo(3)"><span class="sb-dot"></span>Prove Experience<span class="sb-num">III</span></button>
   <button class="sb-item" onclick="goTo(4)"><span class="sb-dot"></span>Company Overview<span class="sb-num">IV</span></button>
-  <button class="sb-item" onclick="goTo(5)"><span class="sb-dot"></span>Behavioral<span class="sb-num">V</span></button>
-  <button class="sb-item" onclick="goTo(6)"><span class="sb-dot"></span>Objection Roleplay<span class="sb-num">VI</span></button>
-  <button class="sb-item" onclick="goTo(7)"><span class="sb-dot"></span>Schedule & Logistics<span class="sb-num">VII</span></button>
-  <button class="sb-item" onclick="goTo(8)"><span class="sb-dot"></span>Pay & Comp<span class="sb-num">VIII</span></button>
-  <button class="sb-item" onclick="goTo(9)"><span class="sb-dot"></span>Close & Verdict<span class="sb-num">IX</span></button>
+  <button class="sb-item" onclick="goTo(5)"><span class="sb-dot"></span>Why Leaving & Income<span class="sb-num">V</span></button>
+  <button class="sb-item" onclick="goTo(6)"><span class="sb-dot"></span>Roleplay<span class="sb-num">VI</span></button>
+  <button class="sb-item" onclick="goTo(7)"><span class="sb-dot"></span>Pay & Schedule<span class="sb-num">VII</span></button>
+  <button class="sb-item" onclick="goTo(8)"><span class="sb-dot"></span>Verdict</button>
   <div class="sb-footer">
     <div class="score-pill">
       <div class="score-pill-label">Score</div>
-      <div class="score-pill-val" id="sidebar-score">0 / 14</div>
+      <div class="score-pill-val" id="sidebar-score">0 / 6</div>
       <div class="score-track"><div class="score-fill" id="sidebar-fill" style="width:0%"></div></div>
     </div>
   </div>
@@ -258,298 +282,508 @@ b.hl{font-weight:600;color:var(--ink)}
 <!-- 0 SETUP -->
 <div class="setup-card visible" id="sec-0">
   <h1>Exterior Design Specialist</h1>
-  <p>Fill in names — they'll populate throughout every question in the script. Tap any script line to edit it live.</p>
+  <p>Fill in once — populates throughout the script. All edits auto-save to your browser.</p>
   <div class="setup-grid">
-    <div class="setup-field"><label>Your name (recruiter)</label><input type="text" id="input-recruiter" placeholder="e.g. Ressa" oninput="updateNames()"/></div>
-    <div class="setup-field"><label>Candidate name</label><input type="text" id="input-candidate" placeholder="e.g. Maria" oninput="updateNames()"/></div>
-    <div class="setup-field"><label>Interview date</label><input type="text" id="input-date" placeholder="e.g. April 28"/></div>
-    <div class="setup-field"><label>Source / referral</label><input type="text" id="input-source" placeholder="e.g. Indeed, referral"/></div>
+    <div class="setup-field"><label>Your name (recruiter)</label><input type="text" id="input-recruiter" placeholder="e.g. Ressa" oninput="updateNames();scheduleSave()"/></div>
+    <div class="setup-field"><label>Candidate name</label><input type="text" id="input-candidate" placeholder="e.g. Maria" oninput="updateNames();scheduleSave()"/></div>
+    <div class="setup-field"><label>Interview date</label><input type="text" id="input-date" placeholder="e.g. April 28" oninput="scheduleSave()"/></div>
+    <div class="setup-field"><label>Source / referral</label><input type="text" id="input-source" placeholder="e.g. Indeed, referral" oninput="scheduleSave()"/></div>
   </div>
   <div class="stats-row">
     <div class="stat-box"><div class="stat-box-val">$900/wk base</div><div class="stat-box-label">+ 5% commission per visit</div></div>
     <div class="stat-box"><div class="stat-box-val">$60K–$150K</div><div class="stat-box-label">Typical range year 1</div></div>
     <div class="stat-box"><div class="stat-box-val">Mon–Sat</div><div class="stat-box-label">Weekdays 9–6 · Sat 9–3</div></div>
   </div>
+  <div class="save-indicator" id="save-indicator">All edits save automatically to your browser</div>
 </div>
 
-<!-- I INTRODUCTION -->
+<!-- I INTRO & RAPPORT -->
 <div class="sec-card" id="sec-1">
-  <div class="sec-header"><div class="sec-num">I</div><div class="sec-title">Introduction</div><div class="sec-goal">Set the tone. Mutual honesty upfront.</div></div>
-  <div class="sec-body">
-    <button class="cheat-btn" id="cheat-btn-1" onclick="toggleCheat()">⚡ Cheat Codes — strong signals &amp; red flags</button>
-    <div class="cheat-panel" id="cheat-panel">
-      <div class="cheat-header">First Interview Filter</div>
-      <div class="cheat-grid">
-        <div class="cheat-col good">
-          <div class="cheat-col-title">✦ Green Flags</div>
-          <div class="cheat-item">Applied intentionally — can say what stood out</div>
-          <div class="cheat-item">Specific names, numbers, situations</div>
-          <div class="cheat-item">Owns frustration without blaming everyone else</div>
-          <div class="cheat-item">Clear income floor AND stretch goal</div>
-          <div class="cheat-item">Explains the insurance upgrade model back naturally</div>
-          <div class="cheat-item">Handles objections by asking questions first</div>
-          <div class="cheat-item">Can say which roleplay felt hardest — and why</div>
-          <div class="cheat-item">Excitement is specific — names something real</div>
-          <div class="cheat-item">Raises a real concern before the call ends</div>
+  <div class="sec-header"><div class="sec-num">I</div><div class="sec-title">Intro & Rapport</div><div class="sec-timing">0–3 min</div></div>
+  <div class="col-headers">
+    <div class="col-header q">Script</div>
+    <div class="col-header m">Observe · Predict · Listen For</div>
+    <div class="col-header e">Exit</div>
+  </div>
+
+  <div class="question-row">
+    <div class="qcol">
+      <div class="q-tag say">Intro</div>
+      <div class="block block-say" contenteditable="true" data-key="i-intro">"Hi, my name is <span class="rn">___</span>, I'm with Proliance's recruiting team. How's it going?"</div>
+      <div class="q-tag say" style="margin-top:.75rem">Reason for the call</div>
+      <div class="block block-say" contenteditable="true" data-key="i-reason">"I'm giving you a call because we received your application for the position of Exterior Design Specialist. I was hoping to chat with you about the position — just educate you on what it's all about and see if you actually like it, if it's a good fit with what you're looking for. At the same time, I'd like to hear more about your experience and see if it aligns with what we're looking for. Usually the call takes about 15 to 20 minutes — if you have that time right now we can proceed. If not, I can give you a call back later today or any other day this week that works best for you."</div>
+      <details class="toggle-detail" style="margin-top:.5rem">
+        <summary>↪ Reschedule script</summary>
+        <div class="detail-body">
+          <div class="block block-reschedule" contenteditable="true" data-key="i-reschedule">"I understand. I have tomorrow and the day after available. Which works best? What about morning or afternoon? Let me check my calendar — I have ___ AM/PM and ___ AM/PM available. Which works best? We are scheduled on ___. Are you sure you can make it without any conflict? OK cool."</div>
         </div>
-        <div class="cheat-col bad">
-          <div class="cheat-col-title">⚑ Watch Out For</div>
-          <div class="cheat-item">"Just looking for an opportunity" — no intentionality</div>
-          <div class="cheat-item">Leaves current job without naming the real reason</div>
-          <div class="cheat-item">Every story ends with them winning — no self-awareness</div>
-          <div class="cheat-item">Vague income goals: "something better"</div>
-          <div class="cheat-item">Can't explain the upgrade concept back after you explained it</div>
-          <div class="cheat-item">Folds on the first objection — accepts the homeowner's premise</div>
-          <div class="cheat-item">Picks the "easiest" roleplay as their hardest</div>
-          <div class="cheat-item">9 or 10 excitement with zero real reason</div>
-          <div class="cheat-item">No questions at the end — wasn't evaluating you</div>
+      </details>
+    </div>
+    <div class="qcol mid-col">
+      <div class="obs-section">
+        <div class="obs-title observe">👁 Observe</div>
+        <div class="obs-section observe-col">
+          <div class="obs-item">How fast do they warm up? Do they match your energy?</div>
+          <div class="obs-item">Are they distracted or fully present?</div>
+          <div class="obs-item">When you say "15–20 minutes" — do they hesitate or commit?</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.6rem">
+        <div class="obs-title strong">✦ Strong</div>
+        <div class="obs-section strong-col">
+          <div class="obs-item">Warm, relaxed — "yeah of course, I have time"</div>
+          <div class="obs-item">Sounds like they were expecting your call</div>
+          <div class="obs-item">Engages immediately — asks a quick question</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title average">→ Average</div>
+        <div class="obs-section average-col">
+          <div class="obs-item">Polite but flat — "sure, go ahead"</div>
+          <div class="obs-item">A little stiff, warms up after a minute</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title weak">⚑ Weak</div>
+        <div class="obs-section weak-col">
+          <div class="obs-item">Immediately asks "what does it pay?" before you explain anything</div>
+          <div class="obs-item">Distracted, asks you to repeat yourself</div>
+          <div class="obs-item">Starts pitching themselves before you've asked anything</div>
         </div>
       </div>
     </div>
+    <div class="qcol exit-col"><div class="exit-empty">—</div></div>
+  </div>
 
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Before you start</summary><div class="detail-body">This is a phone screen — keep energy warm and conversational. You're not interrogating, you're having a real conversation. The pre-frame at the start removes their guard and signals this will be different from a typical recruiter call. <b class="hl">Watch their reaction to the mutual honesty frame — it tells you a lot.</b></div></details>
-
-    <div class="q-label">Rapport opener</div>
-    <div class="block block-say" contenteditable="true">"Hi, is this <span class="cn">___</span>? Hey — this is <span class="rn">___</span> from Proliance. How's your day going?"</div>
-
-    <div class="q-label">Purpose statement</div>
-    <div class="block block-say" contenteditable="true">"Thank you so much for being here. I want to be upfront — the purpose of this call is to understand how this opportunity fits what you're looking for. That way, we can both protect our time and move forward intentionally. If at any point it's not a fit on our end, I'll tell you straight. And if you feel like it's not a fit for you, you're welcome to say that too. Is that fair?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">A relaxed "yeah, absolutely" is a good sign — comfortable with mutual honesty. A slightly stiff or overly formal response means they're in performance mode and may stay guarded. Note it — it usually carries through the whole call.</div></details>
-
-    <div class="q-label">Intentionality check</div>
-    <div class="block block-ask" contenteditable="true">"So — you applied for our In Home Sales position. Quick question before I get into anything: did you actually read through the full job post, or are you applying to a bunch of things right now?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">You're not looking for a perfect answer — you're looking for honesty. "I've been applying to a few things but this one caught my attention because..." is actually a good answer. Bulk-applying is okay — but if they can't name one thing that stood out, that's your first flag.</div></details>
-
-    <div class="q-label">Awareness question</div>
-    <div class="block block-ask" contenteditable="true">"And what caught your attention — what made this something you actually wanted to pursue?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for — 3 scenarios</summary><div class="detail-body"><b class="hl">Scenario 1 — Specific answer</b> ("the scheduled appointments stood out" / "no cold calling"): Strong signal. Reflect it back: "Yeah, that's one of the things that separates us — let me walk you through how that works."<br><br><b class="hl">Scenario 2 — Vague answer</b> ("seemed like a good opportunity"): Data, not a disqualifier. Don't correct them — you haven't explained the role yet. Just move forward: "Got it, that's exactly what this call is for." The real test is whether they retain the model after you explain it.<br><br><b class="hl">Scenario 3 — Wrong answer</b> ("I thought it was door-to-door"): Don't correct directly — it puts them on defense. Neutralize: "Yeah, there are a lot of versions of this out there — let me tell you exactly how ours works."</div></details>
-
-    <div class="q-label">Expectation set</div>
-    <div class="block block-say" contenteditable="true">"This usually takes about 15–20 minutes. It's not a formal interview — it's really just a conversation. I want to understand what you're looking for, and you should be figuring out if this makes sense for you too. Sound good?"</div>
-
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="First impression, energy, how they received the mutual honesty frame..." oninput="autoResize(this)" data-key="intro"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'intro','pass')">Pass</button><button onclick="setCheck(this,'intro','flag')">Flag</button><button onclick="setCheck(this,'intro','fail')">No</button></div><span class="check-label">Applied with intention — honest, not performing</span></div>
+  <div class="notes-row">
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="First impression, energy, how they received the call..." oninput="autoResize(this);scheduleSave()" data-key="note-intro"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'intro','pass')">Pass</button><button onclick="setCheck(this,'intro','flag')">Flag</button><button onclick="setCheck(this,'intro','fail')">No</button></div><span class="check-label">Present, warm, committed to the call</span></div>
   </div>
 </div>
 
 <!-- II WORK HISTORY -->
 <div class="sec-card" id="sec-2">
-  <div class="sec-header"><div class="sec-num">II</div><div class="sec-title">Work History & Motivation</div><div class="sec-goal">Get their real story — not the rehearsed version.</div></div>
-  <div class="sec-body">
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">The goal here is specificity vs. vagueness. <b class="hl">Vague answers mean they're summarizing, not remembering.</b> Real candidates describe their day-to-day in concrete terms. Push gently for detail any time you hear a generalization.</div></details>
+  <div class="sec-header"><div class="sec-num">II</div><div class="sec-title">Work History</div><div class="sec-timing">3–6 min</div></div>
+  <div class="col-headers">
+    <div class="col-header q">Script</div>
+    <div class="col-header m">Observe · Predict · Listen For</div>
+    <div class="col-header e">Exit</div>
+  </div>
 
-    <div class="q-label">Q1 — What they're doing now</div>
-    <div class="block block-say" contenteditable="true">"Walk me through what you're doing right now — and what specifically were you responsible for day to day? Not the title — what did you actually do?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Vague vs. specific. "I handled sales" is vague. "I was doing 30–40 outbound calls a day, managing a pipeline of about 60 accounts" is specific. <b class="hl">The more specific they are without being prompted, the more they actually owned their role.</b></div></details>
+  <div class="question-row">
+    <div class="qcol">
+      <div class="q-tag ask">Why open to something new</div>
+      <div class="block block-ask" contenteditable="true" data-key="ii-why">"For starters — can you walk me through the reasoning why you're open to a new opportunity right now?"</div>
+      <div class="followup-label">Listen for</div>
+      <div class="followup" contenteditable="true" data-key="ii-f1">Has anything shifted — schedule, pay, environment — that's pushing them?</div>
+      <div class="followup" contenteditable="true" data-key="ii-f2">What are they looking for that's not present in their current situation?</div>
+      <div class="q-tag ask" style="margin-top:.75rem">What they want to move toward</div>
+      <div class="block block-ask" contenteditable="true" data-key="ii-toward">"And what would the ideal situation look like for you instead?"</div>
+    </div>
+    <div class="qcol mid-col">
+      <div class="obs-section">
+        <div class="obs-title observe">👁 Observe</div>
+        <div class="obs-section observe-col">
+          <div class="obs-item">Who is the villain in their story — them, the company, the manager?</div>
+          <div class="obs-item">Do they pause before answering — or is it rehearsed?</div>
+          <div class="obs-item">Energy shift: do they get frustrated, relieved, or detached when talking about leaving?</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.6rem">
+        <div class="obs-title listen">👂 Phrases to catch</div>
+        <div class="obs-section listen-col-inner">
+          <span class="phrase green">"I outgrew it and didn't speak up soon enough"</span>
+          <span class="phrase green">"I want something where my income reflects my effort"</span>
+          <span class="phrase amber">"The pay wasn't great and there wasn't much room to grow"</span>
+          <span class="phrase red">"My manager was terrible, the company didn't support us"</span>
+          <span class="phrase red">"I just need something better" — no real direction</span>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title strong">✦ Strong</div>
+        <div class="obs-section strong-col">
+          <div class="obs-item">Honest — names a real frustration and owns part of it</div>
+          <div class="obs-item">Moving toward something specific, not just away from pain</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title weak">⚑ Watch for</div>
+        <div class="obs-section weak-col">
+          <div class="obs-item">All blame is external — no ownership at all</div>
+          <div class="obs-item">Can't name what they want — only what they're leaving</div>
+        </div>
+      </div>
+    </div>
+    <div class="qcol exit-col"><div class="exit-empty">—</div></div>
+  </div>
 
-    <div class="q-label">Q2 — Why they're leaving</div>
-    <div class="block block-say" contenteditable="true">"Most people don't start looking unless something's been bothering them for a while — could be the environment, the pay, feeling stuck. What's been the thing for you?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Honesty and self-awareness. Are they blaming everyone else — bad management, unfair pay, toxic environment — without owning any part of it? Or do they say something like "I outgrew the role and didn't speak up about it soon enough"? <b class="hl">The second type is coachable. The first type brings that same energy here.</b></div></details>
-
-    <div class="q-label">Q2 Follow-up — The jolt</div>
-    <div class="block block-jolt" contenteditable="true">"Is that frustration the main reason you're making a move — or is there something else underneath it that you haven't fully named yet?"</div>
-    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">This is where real candidates go deeper. They pause, think, and give you something more honest. <b class="hl">The pause before the answer is often more revealing than the answer itself.</b> Entitled candidates either repeat themselves louder or pivot to a positive spin.</div></details>
-
-    <div class="q-label">Q3 — Sales background</div>
-    <div class="block block-say" contenteditable="true">"And what kind of sales experience have you had — even if it wasn't labeled as sales?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Persuasion, communication, influence in any form. Customer service, teaching, negotiating — all count. If they've never done anything adjacent to sales and have no self-awareness about it, that's a flag for a commission-based field role.</div></details>
-
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Specific or vague? Real reason for leaving? Any self-awareness?" oninput="autoResize(this)" data-key="history"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'history','pass')">Pass</button><button onclick="setCheck(this,'history','flag')">Flag</button><button onclick="setCheck(this,'history','fail')">No</button></div><span class="check-label">Specific stories — owns frustration, some sales awareness</span></div>
+  <div class="notes-row">
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Real reason for leaving? Moving toward what? Motivation type?" oninput="autoResize(this);scheduleSave()" data-key="note-history"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'history','pass')">Pass</button><button onclick="setCheck(this,'history','flag')">Flag</button><button onclick="setCheck(this,'history','fail')">No</button></div><span class="check-label">Honest — moving toward something real</span></div>
   </div>
 </div>
 
-<!-- III WHAT THEY WANT -->
+<!-- III PROVE EXPERIENCE -->
 <div class="sec-card" id="sec-3">
-  <div class="sec-header"><div class="sec-num">III</div><div class="sec-title">What They Want</div><div class="sec-goal">Income anchoring happens here — before you pitch comp.</div></div>
-  <div class="sec-body">
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">Let them paint the picture first. <b class="hl">You're collecting two numbers — their floor and their goal.</b> You'll use both when you get to comp. If their goal is higher than average performance here, name the gap honestly. A candidate who needs convincing about commission upside is not ready for this role.</div></details>
+  <div class="sec-header"><div class="sec-num">III</div><div class="sec-title">Prove Experience</div><div class="sec-timing">6–10 min</div></div>
+  <div class="col-headers">
+    <div class="col-header q">Script</div>
+    <div class="col-header m">Observe · Predict · Listen For</div>
+    <div class="col-header e">Exit</div>
+  </div>
 
-    <div class="q-label">Q1 — Perfect role</div>
-    <div class="block block-say" contenteditable="true">"What's the perfect role for you? Not the title. Day to day, what are you actually doing, and what does the pay look like?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">Are they describing something that actually matches this role — or are they just saying yes to everything? "I want to be in front of people, building relationships, and I want my income tied to my effort" is aligned. "I want stability and a team environment" starts to diverge. Don't push — just note the gap.</div></details>
+  <div class="question-row">
+    <div class="qcol">
+      <div class="q-tag ask">One real story <span class="tag-pill tag-must">must-prove</span></div>
+      <div class="block block-ask" contenteditable="true" data-key="iii-main">"Before I walk you through the role — give me one example of a time you had to guide someone toward a decision they were unsure about. What exactly did you do?"</div>
+      <div class="followup-label">If they ramble</div>
+      <div class="followup" contenteditable="true" data-key="iii-f1">"Let me pause you — what was your specific role in that?"</div>
+      <div class="followup-label">Go deeper</div>
+      <div class="followup" contenteditable="true" data-key="iii-f2">"What did you say that actually moved them forward?"</div>
+      <div class="followup" contenteditable="true" data-key="iii-f3">"What did they say right before they agreed?"</div>
+      <div class="followup-label">If they're passive — use this</div>
+      <div class="block block-jolt" contenteditable="true" data-key="iii-jolt">"Say it to me directly — don't explain what you would do, do it."</div>
+    </div>
+    <div class="qcol mid-col">
+      <div class="obs-section">
+        <div class="obs-title observe">👁 Observe</div>
+        <div class="obs-section observe-col">
+          <div class="obs-item">Speed of answer — do they have a story ready or are they searching?</div>
+          <div class="obs-item">Pronouns: "I did" vs "we did" — do they own their role?</div>
+          <div class="obs-item">Can they name what the person said right before they agreed?</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.6rem">
+        <div class="obs-title listen">👂 Language to catch</div>
+        <div class="obs-section listen-col-inner">
+          <span class="phrase green">"I told them..." / "I walked them through..." / "I showed them why..."</span>
+          <span class="phrase amber">"We kind of helped the client..." / "The team ended up..."</span>
+          <span class="phrase red">"I would probably explain..." / "I'd try to help them understand..."</span>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title strong">✦ Strong</div>
+        <div class="obs-section strong-col">
+          <div class="obs-item">Specific — names the person, the situation, what they said</div>
+          <div class="obs-item">Decisive language, owns the outcome</div>
+          <div class="obs-item">Can answer "what did they say right before they agreed"</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title average">→ Average</div>
+        <div class="obs-section average-col">
+          <div class="obs-item">Real story but vague — needs pushing to get specifics</div>
+          <div class="obs-item">Story is there but the language is soft</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title weak">⚑ Weak</div>
+        <div class="obs-section weak-col">
+          <div class="obs-item">No story — just personality claims: "I'm good with people"</div>
+          <div class="obs-item">Still passive after the jolt</div>
+        </div>
+      </div>
+    </div>
+    <div class="qcol exit-col">
+      <div class="exit-speech" id="exit-experience">
+        <div class="exit-header" onclick="toggleExit('exit-experience')">Exit — can't prove it</div>
+        <div class="exit-body" contenteditable="true" data-key="exit-exp">"<span class="cn">___</span>, I appreciate you sharing that. I want to be straight with you — this role requires someone who can walk into a stranger's home and guide them through a decision confidently. What I'm hearing is a lot of what you'd do, but I'm not getting a clear picture of you actually doing it. That gap matters here and I don't want to waste your time moving forward if it's not there yet."</div>
+      </div>
+      <div class="exit-hint">Use only after the jolt and follow-ups — not after the first soft answer.</div>
+    </div>
+  </div>
 
-    <div class="q-label">Q2 — Income floor</div>
-    <div class="block block-say" contenteditable="true">"What did you make in your last full year in sales — your best year?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body"><b class="hl">This is your anchor.</b> Whatever number they give you — remember it. You'll use it when you get to comp. If they're vague ("around $40K, maybe $50K") they either don't track their income or they're embarrassed by it. Either way, note it.</div></details>
-
-    <div class="q-label">Q3 — Income goal + jolt</div>
-    <div class="block block-say" contenteditable="true">"If you spend the next 365 days here — what's the number you need to hit, and what's the number that would make you feel like you made the right call?"</div>
-    <div class="block block-jolt" contenteditable="true">"And what makes you think you can actually hit it?"</div>
-    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">Two numbers — floor and goal. The gap between them tells you their self-belief. <b class="hl">The jolt separates conviction from ambition.</b> "I've done it before at X, I know what the daily activity looks like" = real conviction. "I'm just really motivated" = talk.</div></details>
-
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Floor: ___ Goal: ___ Conviction behind the goal?" oninput="autoResize(this)" data-key="wants"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'wants','pass')">Pass</button><button onclick="setCheck(this,'wants','flag')">Flag</button><button onclick="setCheck(this,'wants','fail')">No</button></div><span class="check-label">Clear floor + goal — backed by real conviction</span></div>
+  <div class="notes-row">
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Specific or vague? Decisive language or passive? What was their story?" oninput="autoResize(this);scheduleSave()" data-key="note-experience"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'experience','pass')">Pass</button><button onclick="setCheck(this,'experience','flag')">Flag</button><button onclick="setCheck(this,'experience','fail')">No</button></div><span class="check-label">Proved it — specific, decisive, owns their role</span></div>
   </div>
 </div>
 
 <!-- IV COMPANY OVERVIEW -->
 <div class="sec-card" id="sec-4">
-  <div class="sec-header"><div class="sec-num">IV</div><div class="sec-title">Company & Role Overview</div><div class="sec-goal">Educate before you pitch. Then test retention.</div></div>
-  <div class="sec-body">
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">This section is 60% you talking. That's intentional — you're giving them the model clearly so you can test whether they retained it. <b class="hl">The retention check at the end is the real filter.</b> If they can't explain the upgrade concept back, they weren't listening — or don't process quickly enough for a live appointment.</div></details>
+  <div class="sec-header"><div class="sec-num">IV</div><div class="sec-title">Company Overview</div><div class="sec-timing">10–14 min</div></div>
+  <div class="col-headers">
+    <div class="col-header q">Script</div>
+    <div class="col-header m">Observe · Predict · Listen For</div>
+    <div class="col-header e">Exit</div>
+  </div>
 
-    <div class="block block-say" contenteditable="true">"So let me tell you what we actually do and where your role fits in."</div>
-    <div class="block block-say" contenteditable="true">"We're a roofing company — but 80 to 90% of our jobs are paid through the homeowner's insurance because of storm damage. Most homeowners don't know how to navigate that process, and that's where we come in."</div>
-    <div class="block block-say" contenteditable="true">"Most companies in this space have one person doing everything from A to Z — setting the appointment, inspecting the property, filing the insurance claim, being on-site when the adjuster shows up, all the way through to completion."</div>
-    <div class="block block-say" contenteditable="true">"We don't do that. We break it up. We have people who set the appointments. We have closers — that's this role — who meet with the homeowner and walk them through their options. And then we have a separate person who handles execution once the job is approved."</div>
-    <div class="block block-say" contenteditable="true">"Your role is the design meeting. It's a scheduled appointment — they're expecting you. Insurance covers the base materials, the bare minimum. Your job is to show them what's available beyond that — materials that last longer, look better, and increase the value of the home. They're already getting a new roof. They're just deciding what version."</div>
-    <div class="block block-say" contenteditable="true">"It's less like pushing a sale and more like guiding someone toward a smarter choice while the opportunity is already in front of them."</div>
-    <hr class="div">
-    <div class="block block-ask" contenteditable="true">"Does that make sense so far?"</div>
-    <div class="block block-ask" contenteditable="true">"Okay — let's say I'm the homeowner and I say: 'If insurance is already covering it, why would I pay extra?' Walk me through how you'd respond — in your own words."</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>What a strong answer sounds like</summary><div class="detail-body">Key phrase they need to land: <b class="hl">you're only paying the difference on the upgrade, not the full roof. Insurance covers the majority.</b> If they can't explain that back — they either weren't listening or don't process quickly. If they reframe it naturally ("you're just deciding what version you end up with") that's a strong signal.</div></details>
-    <div class="block block-flag" contenteditable="true">🚩 Red Flag — Can't explain the upgrade concept back at all after you just explained it.</div>
-    <div class="block block-green" contenteditable="true">✓ Green Signal — Reframes it naturally and adds their own layer to it without being prompted.</div>
+  <div class="question-row">
+    <div class="qcol">
+      <div class="q-tag say">Transition</div>
+      <div class="block block-say" contenteditable="true" data-key="iv-transition">"Thank you for answering! Let me give you an overview about the company so you have an idea about the industry."</div>
+      <div class="q-tag context" style="margin-top:.75rem">The overview — read this</div>
+      <div class="block block-context" contenteditable="true" data-key="iv-overview">"We're a roofing company — but most of our jobs aren't paid fully out of pocket by the homeowner. They're paid mostly through insurance. Now here's the thing: insurance only covers the bare minimum. The most basic roof, siding, or gutter — nothing special. And for a lot of homeowners, that's not really what they want long term.
 
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Could they explain the upgrade concept back? What did they say?" oninput="autoResize(this)" data-key="overview"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'overview','pass')">Pass</button><button onclick="setCheck(this,'overview','flag')">Flag</button><button onclick="setCheck(this,'overview','fail')">No</button></div><span class="check-label">Retained the model — can explain the upgrade angle</span></div>
+That's where you come in.
+
+Your job would be to meet with clients in person and walk them through better quality options — materials that last longer, look better, and actually raise the value of their home. Since insurance is already covering most of the job, they'd just pay the difference for the upgrade — which is a way better deal than doing the whole thing on their own later.
+
+We're not looking for a pushy salesperson. We're looking for someone natural, clear, and confident — like a friend who's just explaining a smart option. Someone who can read people, guide a conversation, and help homeowners feel confident saying yes.
+
+The official title is Exterior Design Specialist, and the role is in-person. We'll train you on the product and process, but the personality, the communication, and the way you handle objections — that's what really matters."</div>
+      <div class="q-tag ask" style="margin-top:.75rem">Retention check</div>
+      <div class="block block-ask" contenteditable="true" data-key="iv-check">"If everything still makes sense and you're still interested — does that align with what you're looking for?"</div>
+    </div>
+    <div class="qcol mid-col">
+      <div class="obs-section">
+        <div class="obs-title observe">👁 Observe</div>
+        <div class="obs-section observe-col">
+          <div class="obs-item">Do they connect it to their own experience mid-explanation?</div>
+          <div class="obs-item">Are they taking notes or mentally engaged — or going quiet?</div>
+          <div class="obs-item">Do they ask a clarifying question before you finish?</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.6rem">
+        <div class="obs-title strong">✦ Strong</div>
+        <div class="obs-section strong-col">
+          <div class="obs-item">"Oh okay, so it's like guiding them toward a better version while the door is already open" — they get it and rephrase it</div>
+          <div class="obs-item">Asks a smart question: "How many appointments per day typically?"</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title average">→ Average</div>
+        <div class="obs-section average-col">
+          <div class="obs-item">Says "that sounds good" — engaged but hasn't internalized it yet</div>
+          <div class="obs-item">Confirms interest but asks about pay immediately</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title weak">⚑ Watch for</div>
+        <div class="obs-section weak-col">
+          <div class="obs-item">"So is this like door-to-door?" — wasn't listening</div>
+          <div class="obs-item">No reaction — flat, disengaged</div>
+          <div class="obs-item">Immediately asks about base salary only</div>
+        </div>
+      </div>
+    </div>
+    <div class="qcol exit-col"><div class="exit-empty">—</div></div>
   </div>
 </div>
 
-<!-- V BEHAVIORAL -->
+<!-- V WHY LEAVING + INCOME -->
 <div class="sec-card" id="sec-5">
-  <div class="sec-header"><div class="sec-num">V</div><div class="sec-title">Behavioral Questions</div><div class="sec-goal">Story-based. Every question has a jolt. Push for specifics.</div></div>
-  <div class="sec-body">
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body"><b class="hl">Vague answers here are red flags, not just weak signals.</b> Real experience has specific detail locked in. If they can't describe what they said, what the other person said, and what shifted — they're summarizing a story they heard, not one they lived.</div></details>
+  <div class="sec-header"><div class="sec-num">V</div><div class="sec-title">Why Leaving & Income</div><div class="sec-timing">14–18 min</div></div>
+  <div class="col-headers">
+    <div class="col-header q">Script</div>
+    <div class="col-header m">Observe · Predict · Listen For</div>
+    <div class="col-header e">Exit</div>
+  </div>
 
-    <div class="q-label">Q1 — Upsell instinct</div>
-    <div class="block block-say" contenteditable="true">"Tell me about a time you convinced someone to spend more than they originally planned. Walk me through the situation — what did you say, and what did they say right before they agreed?"</div>
-    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">The jolt is <b class="hl">"what did they say right before they agreed."</b> Real experience has that detail locked in. Vague candidates can't answer it without stumbling — they'll say "they just said yes" or dodge the question entirely.</div></details>
+  <div class="question-row">
+    <div class="qcol">
+      <div class="q-tag ask">Income — past</div>
+      <div class="block block-ask" contenteditable="true" data-key="v-past">"How much did you make last year?"</div>
+      <div class="q-tag ask" style="margin-top:.5rem">Income — goal</div>
+      <div class="block block-ask" contenteditable="true" data-key="v-goal">"And what are you aiming to make this year?"</div>
+      <div class="followup-label">If they give a range</div>
+      <div class="followup" contenteditable="true" data-key="v-range">"Give me the actual number — not a range."</div>
+      <div class="q-tag jolt" style="margin-top:.75rem">Conviction jolt <span class="tag-pill tag-deal">jolt</span></div>
+      <div class="block block-jolt" contenteditable="true" data-key="v-jolt">"What's been holding you back from hitting that number so far?"</div>
+    </div>
+    <div class="qcol mid-col">
+      <div class="obs-section">
+        <div class="obs-title observe">👁 Observe</div>
+        <div class="obs-section observe-col">
+          <div class="obs-item">Do they know their number instantly — or estimate? Tracking = ownership.</div>
+          <div class="obs-item">Energy when they say their goal — do they believe it or just want it?</div>
+          <div class="obs-item">On the jolt — do they pause (thinking) or answer fast (rehearsed)?</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.6rem">
+        <div class="obs-title listen">👂 Phrases to catch</div>
+        <div class="obs-section listen-col-inner">
+          <span class="phrase green">"I need to close faster and stop leaving without a decision"</span>
+          <span class="phrase green">"I've been playing it too safe — not pushing enough"</span>
+          <span class="phrase amber">"I just didn't have the right opportunities"</span>
+          <span class="phrase red">"The leads weren't good" / "Management didn't support us"</span>
+          <span class="phrase red">"I'm not sure exactly, maybe $35–40K?" — doesn't track income</span>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title strong">✦ Strong</div>
+        <div class="obs-section strong-col">
+          <div class="obs-item">Knows exact number — tracks their income</div>
+          <div class="obs-item">Jolt answer shows self-awareness and ownership</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title weak">⚑ Watch for</div>
+        <div class="obs-section weak-col">
+          <div class="obs-item">Vague on both numbers AND blames externals on the jolt</div>
+          <div class="obs-item">Goal with no belief behind it</div>
+        </div>
+      </div>
+    </div>
+    <div class="qcol exit-col">
+      <div class="exit-speech" id="exit-income">
+        <div class="exit-header" onclick="toggleExit('exit-income')">Exit — vague on numbers + external blame</div>
+        <div class="exit-body" contenteditable="true" data-key="exit-income">"<span class="cn">___</span>, I want to be straight with you — this is a commission-based role and income awareness is a big part of operating in it well. If you don't have a clear picture of what you've made or what you need to make, that's going to be a challenge here. It's not a dealbreaker on its own, but combined with what I'm hearing, I don't think we're aligned on the right next step."</div>
+      </div>
+      <div class="exit-hint">Only use when vague on both numbers AND the jolt puts responsibility elsewhere.</div>
+    </div>
+  </div>
 
-    <div class="q-label">Q2 — Rapport building + jolt</div>
-    <div class="block block-say" contenteditable="true">"Was there a time you needed to build trust with someone quickly — a stranger, a client, anyone? What did you do?"</div>
-    <div class="block block-jolt" contenteditable="true">"What do you think most people get wrong about building trust quickly?"</div>
-    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body">The follow-up jolt forces an opinion, not a memory. <b class="hl">Self-aware candidates say something specific and a little uncomfortable</b> — "most people try too hard to be liked and it comes across as fake." Generic answers like "just be genuine" are not real insight.</div></details>
-
-    <div class="q-label">Q3 — Handling a bad week</div>
-    <div class="block block-say" contenteditable="true">"This is a commission-based role. There will be weeks where you work hard and the numbers just don't land. Have you had a week like that before? What happened and what did you do?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">This is the resilience filter. <b class="hl">Real candidates give you a specific week</b> — "I had three no-shows in a row and by Thursday I was questioning everything." What they did after is the real data point — did they spiral or recalibrate?</div></details>
-
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Specific stories? Did they know what the client said right before they agreed? Resilience signal?" oninput="autoResize(this)" data-key="behavioral"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'behavioral','pass')">Pass</button><button onclick="setCheck(this,'behavioral','flag')">Flag</button><button onclick="setCheck(this,'behavioral','fail')">No</button></div><span class="check-label">Specific stories — instinct, rapport, resilience</span></div>
+  <div class="notes-row">
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Last year: ___ Goal: ___ Jolt answer — ownership or blame?" oninput="autoResize(this);scheduleSave()" data-key="note-income"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'income','pass')">Pass</button><button onclick="setCheck(this,'income','flag')">Flag</button><button onclick="setCheck(this,'income','fail')">No</button></div><span class="check-label">Knows number — owns what held them back</span></div>
   </div>
 </div>
 
 <!-- VI ROLEPLAY -->
 <div class="sec-card" id="sec-6">
-  <div class="sec-header"><div class="sec-num">VI</div><div class="sec-title">Objection Roleplay</div><div class="sec-goal">You're listening for instinct — how they think under light pressure.</div></div>
-  <div class="sec-body">
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>How to run this section</summary><div class="detail-body">Set it up simply — "I'm going to throw out a few real scenarios. Just respond how you normally would." <b class="hl">Don't coach them before each one.</b> You want their first instinct, not their prepared answer. After all four, hit the debrief jolt — it's the most revealing question of this section.</div></details>
-    <div class="block block-say" contenteditable="true">"Alright — I'm going to throw out a few real scenarios. Just respond how you normally would."</div>
-    <hr class="div">
+  <div class="sec-header"><div class="sec-num">VI</div><div class="sec-title">Roleplay — Sales Questions</div><div class="sec-timing">18–25 min</div></div>
 
-    <div class="rp-card">
-      <div class="rp-hw-tag">Homeowner Says</div>
-      <div class="rp-line" contenteditable="true">"I can't afford the upgrade right now."</div>
-      <details class="toggle-detail green" style="margin-bottom:8px"><summary>Listen for</summary><div class="detail-body">Do they reframe using the insurance angle without being reminded? Strong: "The insurance covers the roof — you're really just deciding what version you end up with. The upgrade is the difference, not the full cost." Weak: "I understand, no problem" — folds immediately.</div></details>
-      <div class="block block-jolt" contenteditable="true">"Where did that approach come from — trained on it or figured it out yourself?"</div>
-      <details class="toggle-detail purple" style="margin-bottom:0"><summary>What you're testing with the jolt</summary><div class="detail-body">Specificity = mastery. Vagueness = borrowed. Someone who figured it out themselves can tell you the exact situation where they first used it.</div></details>
+  <div class="rp-toolbar">
+    <span class="rp-toolbar-hint">↕ Drag rows to reorder · Click ✕ to delete · Add custom questions below</span>
+    <button class="add-rp-btn" onclick="addRpRow()">+ Add question</button>
+  </div>
+
+  <div class="rp-col-headers">
+    <div style="width:28px;border-right:1px solid var(--border)"></div>
+    <div class="rp-col-header q">Script / Question</div>
+    <div class="rp-col-header m">Observe · Predict · Listen For</div>
+    <div class="rp-col-header e">Exit</div>
+  </div>
+
+  <!-- SETUP ROW -->
+  <div class="rp-row" data-rp-id="setup" draggable="false">
+    <div class="drag-handle" style="cursor:default;opacity:.3">⠿</div>
+    <div class="rp-qcol">
+      <div class="q-tag say">Roleplay setup</div>
+      <div class="block block-say" contenteditable="true" data-key="rp-setup">"Alright — I'm going to throw out some objections you'll actually hear in this role. There are no right answers — just respond the way you naturally would. Don't overthink it. Say it like you're in the room with them — not what you'd explain, but what you'd actually say."</div>
     </div>
-
-    <div class="rp-card">
-      <div class="rp-hw-tag">Homeowner Says</div>
-      <div class="rp-line" contenteditable="true">"My spouse isn't here — they handle these decisions."</div>
-      <details class="toggle-detail green" style="margin-bottom:0"><summary>Listen for</summary><div class="detail-body">Do they create urgency or just reschedule passively? Strong: "Can we loop them in right now — even a quick call?" or "Can we set a time this week when you're both available?" Weak: "Okay, I'll follow up when they're back."</div></details>
+    <div class="rp-mid-col">
+      <div class="obs-section">
+        <div class="obs-title observe">👁 Observe</div>
+        <div class="obs-section observe-col">
+          <div class="obs-item">Energy shift — do they lean in or tense up?</div>
+          <div class="obs-item">Strong candidates get excited. Weak ones get nervous.</div>
+        </div>
+      </div>
     </div>
+    <div class="rp-exit-col"><div class="exit-empty">—</div></div>
+  </div>
 
-    <div class="rp-card">
-      <div class="rp-hw-tag">Homeowner Says</div>
-      <div class="rp-line" contenteditable="true">"We're planning to sell soon — so it's probably not worth upgrading."</div>
-      <details class="toggle-detail green" style="margin-bottom:0"><summary>Listen for</summary><div class="detail-body">Do they paint the future or accept the premise? Strong: "Actually if you're selling — this matters even more. A premium roof is a selling point, not an expense. Buyers inspect it. Basic coverage is the floor — everyone expects it. You're already replacing it; the upgrade cost is marginal compared to what it does for your listing price." Weak: agrees and moves on.</div></details>
+  <div id="rp-rows-container"></div>
+
+  <!-- DEBRIEF ROW -->
+  <div class="rp-row" data-rp-id="debrief" draggable="false" style="background:var(--surface2)">
+    <div class="drag-handle" style="cursor:default;opacity:.3">⠿</div>
+    <div class="rp-qcol">
+      <div class="q-tag jolt">Debrief jolt</div>
+      <div class="block block-jolt" contenteditable="true" data-key="rp-debrief">"Which of those felt hardest — and why?"</div>
     </div>
-
-    <div class="rp-card">
-      <div class="rp-hw-tag">Homeowner Says</div>
-      <div class="rp-line" contenteditable="true">"I need to think about it."</div>
-      <details class="toggle-detail green" style="margin-bottom:0"><summary>Listen for</summary><div class="detail-body">Do they ask what's unclear, or hand over a card and leave? Best: "Of course — can I ask, is there a specific part you're not sure about? Sometimes what feels like 'I need to think' is actually a question that hasn't been answered yet." Weak: "Sure, take your time" — the deal is dead and they don't know it.</div></details>
+    <div class="rp-mid-col">
+      <div class="obs-section">
+        <div class="obs-title strong">✦ Strong</div>
+        <div class="obs-section strong-col">
+          <div class="obs-item">Names where they actually struggled — honest self-awareness</div>
+          <div class="obs-item">Can explain why it was hard specifically</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title weak">⚑ Weak</div>
+        <div class="obs-section weak-col">
+          <div class="obs-item">Picks the one that made them look best — performing, not reflecting</div>
+          <div class="obs-item">Says none were hard — no self-awareness</div>
+        </div>
+      </div>
     </div>
+    <div class="rp-exit-col"><div class="exit-empty">—</div></div>
+  </div>
 
-    <hr class="div">
-    <div class="q-label">Debrief — The jolt</div>
-    <div class="block block-jolt" contenteditable="true">"Which of those four felt hardest for you — and why?"</div>
-    <details class="toggle-detail purple" style="margin-bottom:10px"><summary>What you're actually testing</summary><div class="detail-body"><b class="hl">A self-aware candidate tells you where they actually struggled.</b> A performer picks the one that made them look best. This is the most revealing question in the whole roleplay section — the answer tells you their self-awareness level more than any of the actual responses did.</div></details>
-
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Which objections did they handle well? Where did they fold? What did the debrief reveal?" oninput="autoResize(this)" data-key="roleplay"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'roleplay','pass')">Pass</button><button onclick="setCheck(this,'roleplay','flag')">Flag</button><button onclick="setCheck(this,'roleplay','fail')">No</button></div><span class="check-label">Handled 2+ objections — self-aware on the debrief</span></div>
+  <div class="notes-row">
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Which objections did they handle well? Where did they fold? Debrief — self-aware or performing?" oninput="autoResize(this);scheduleSave()" data-key="note-roleplay"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'roleplay','pass')">Pass</button><button onclick="setCheck(this,'roleplay','flag')">Flag</button><button onclick="setCheck(this,'roleplay','fail')">No</button></div><span class="check-label">Held pressure — self-aware on debrief</span></div>
   </div>
 </div>
 
-<!-- VII SCHEDULE -->
+<!-- VII PAY & SCHEDULE -->
 <div class="sec-card" id="sec-7">
-  <div class="sec-header"><div class="sec-num">VII</div><div class="sec-title">Schedule & Logistics</div><div class="sec-goal">Confirm schedule fit before going deeper. Surface blockers now.</div></div>
-  <div class="sec-body">
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body"><b class="hl">Saturday availability is the most common blocker people hide until after Trial Run.</b> If they hesitate here, ask directly. Better to surface it now than after you've invested time in both sides.</div></details>
+  <div class="sec-header"><div class="sec-num">VII</div><div class="sec-title">Pay & Schedule</div><div class="sec-timing">25–28 min</div></div>
+  <div class="col-headers">
+    <div class="col-header q">Script</div>
+    <div class="col-header m">Observe · Predict · Listen For</div>
+    <div class="col-header e">Exit</div>
+  </div>
 
-    <div class="block block-say" contenteditable="true">"Schedule is Monday to Friday 9 to 6, and Saturdays 9 to 3."</div>
-    <div class="block block-say" contenteditable="true">"Appointments are usually within about an hour radius — Naperville, Oak Brook, Aurora, Chicago, Schaumburg."</div>
-    <div class="block block-say" contenteditable="true">"You'll get a company vehicle, gas is covered, and training is paid from day one."</div>
-    <div class="block block-say" contenteditable="true">"Some days are lighter — 2 to 3 appointments. Busy season it leans heavier."</div>
-    <div class="block block-ask" contenteditable="true">"Does that schedule work for you — and what would you be giving up to make Saturdays work?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">"What would you be giving up" surfaces real conflicts instead of the automatic yes. If they say "not much" without hesitation — clean answer. If they say "usually" or "most weeks" — push back: <b class="hl">"This role requires every Saturday without exception — just want to make sure that's clear."</b></div></details>
-    <div class="block block-flag" contenteditable="true">If they ask about appointment volume: "Right now it's busy — which is good, more appointments means more chances to earn."</div>
+  <div class="question-row">
+    <div class="qcol">
+      <div class="q-tag say">Schedule</div>
+      <div class="block block-say" contenteditable="true" data-key="vii-schedule">"Schedule is Monday to Friday 9 to 6, and Saturdays 9 to 3. Appointments are within about an hour radius. Company vehicle and gas are covered. Training is paid from day one."</div>
+      <div class="block block-ask" contenteditable="true" data-key="vii-sat" style="margin-top:.4rem">"Saturdays are every week — not most weeks, every week. What does your Saturday currently look like and what would you be giving up?"</div>
+      <div class="q-tag say" style="margin-top:.75rem">Pay</div>
+      <div class="block block-say" contenteditable="true" data-key="vii-pay">"For pay — there's a $900 weekly base, plus 5% commission on every home you visit. You're typically seeing multiple homes a day, so it stacks. Most people in this role land around $60K to $70K. If someone's sharp and consistent — they're hitting $100K to $150K. The appointments are set for you. It really comes down to what you do with them."</div>
+      <div class="q-tag ask" style="margin-top:.75rem">Close</div>
+      <div class="block block-ask" contenteditable="true" data-key="vii-close">"Based on everything — does this actually make sense for you?"</div>
+      <div class="block block-ask" contenteditable="true" data-key="vii-next">"Do you have availability in the next couple of hours to take the next step?"</div>
+      <div class="block block-note" contenteditable="true" data-key="vii-note">Schedule same day. The longer the gap, the lower the show rate.</div>
+    </div>
+    <div class="qcol mid-col">
+      <div class="obs-section">
+        <div class="obs-title observe">👁 Observe</div>
+        <div class="obs-section observe-col">
+          <div class="obs-item">Saturday — even a half-second pause matters</div>
+          <div class="obs-item">Comp reaction — face, energy, first question after you explain it</div>
+          <div class="obs-item">Quality of their closing question to you</div>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.6rem">
+        <div class="obs-title listen">👂 Phrases to catch</div>
+        <div class="obs-section listen-col-inner">
+          <span class="phrase green">"Saturdays work — what does a typical one look like?"</span>
+          <span class="phrase green">"How quickly do people typically ramp up to the higher range?"</span>
+          <span class="phrase amber">"Yeah I think Saturdays work..." — slight hesitation</span>
+          <span class="phrase red">"Most Saturdays should be fine..." — already conditional</span>
+          <span class="phrase red">Only asks when the first paycheck comes — not about performance</span>
+        </div>
+      </div>
+      <div class="obs-section" style="margin-top:.5rem">
+        <div class="obs-title strong">✦ Strong close</div>
+        <div class="obs-section strong-col">
+          <div class="obs-item">Asks a smart question — thinking seriously, not just saying yes</div>
+          <div class="obs-item">Excitement is specific — names something real about the role</div>
+          <div class="obs-item">Raises a real concern — they're evaluating you back</div>
+        </div>
+      </div>
+    </div>
+    <div class="qcol exit-col"><div class="exit-empty">—</div></div>
+  </div>
 
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Any hesitation on Saturdays? Other schedule conflicts?" oninput="autoResize(this)" data-key="logistics"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'logistics','pass')">Pass</button><button onclick="setCheck(this,'logistics','flag')">Flag</button><button onclick="setCheck(this,'logistics','fail')">No</button></div><span class="check-label">Schedule confirmed — Saturday no conditions</span></div>
+  <div class="notes-row">
+    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="Saturday confirmed? Comp reaction? Questions they asked?" oninput="autoResize(this);scheduleSave()" data-key="note-logistics"></textarea></div>
+    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'logistics','pass')">Pass</button><button onclick="setCheck(this,'logistics','flag')">Flag</button><button onclick="setCheck(this,'logistics','fail')">No</button></div><span class="check-label">Saturday confirmed — comp reaction confident</span></div>
   </div>
 </div>
 
-<!-- VIII PAY -->
+<!-- VIII VERDICT -->
 <div class="sec-card" id="sec-8">
-  <div class="sec-header"><div class="sec-num">VIII</div><div class="sec-title">Pay & Compensation</div><div class="sec-goal">Tie comp back to their numbers. Let them confirm alignment — or surface doubt now.</div></div>
-  <div class="sec-body">
-    <details class="toggle-detail amber" style="margin-bottom:1.25rem"><summary>Context for you</summary><div class="detail-body">You collected their floor and goal in Step III. <b class="hl">Use those numbers now.</b> If their goal was $80K and the average is $60–70K, name the gap honestly. A candidate who needs convincing about commission upside is not ready for a field role.</div></details>
-
-    <div class="block block-say" contenteditable="true">"For pay — there's a $900 weekly base, plus 5% commission on every home you visit. You're typically seeing multiple homes a day, so it stacks. Most people in this role land around $60K–$70K. If someone's sharp and consistent, they're hitting $100K to $150K. The appointments are set for you. It really comes down to what you do with them."</div>
-    <div class="block block-ask" contenteditable="true">"Based on the numbers you mentioned earlier — does this structure make sense for where you want to be?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">You already have their floor and goal. If there's a gap — name it: <b class="hl">"You mentioned you want to hit $X — that puts you in the top performer range. What makes you confident you can get there?"</b> Their answer to that is the final conviction test.</div></details>
-    <div class="block block-flag" contenteditable="true">If they hesitate on the commission structure — don't push. A candidate who needs convincing about commission-only upside is not ready for this role.</div>
-
-    <div class="notes-area"><div class="notes-area-label">Notes</div><textarea placeholder="How did they react? Did the numbers align with their goal? Any hesitation?" oninput="autoResize(this)" data-key="pay"></textarea></div>
-    <div class="check-row"><div class="check-toggle"><button onclick="setCheck(this,'pay','pass')">Pass</button><button onclick="setCheck(this,'pay','flag')">Flag</button><button onclick="setCheck(this,'pay','fail')">No</button></div><span class="check-label">Comp reaction is confident — aligned with their goal</span></div>
-  </div>
-</div>
-
-<!-- IX CLOSE & VERDICT -->
-<div class="sec-card" id="sec-9">
-  <div class="sec-header"><div class="sec-num">IX</div><div class="sec-title">Close & Verdict</div><div class="sec-goal">Close the call, score the candidate, make the call.</div></div>
-  <div class="sec-body">
-    <div class="block block-say" contenteditable="true">"What are your thoughts so far? You've probably got other things on the table — what's most important to you in whatever you land on next?"</div>
-    <details class="toggle-detail green" style="margin-bottom:10px"><summary>Listen for</summary><div class="detail-body">This is the most important listen of the whole call. Are they still aligned? <b class="hl">A candidate who asks a smart question here is thinking seriously.</b> A candidate with no questions wasn't really evaluating you.</div></details>
-
-    <div class="block block-ask" contenteditable="true">"Based on everything we talked about — excitement level, 1 to 10. Be honest with me."</div>
-    <div class="block block-ask" contenteditable="true">"Is there anything on your end that would stop this from moving forward?"</div>
-    <div class="block block-say" contenteditable="true">"I want to get you in front of the next step as soon as possible — do you have availability in the next couple of hours?"</div>
-    <div class="block block-flag" contenteditable="true">Get them scheduled same day. The longer the gap, the lower the show rate.</div>
-
-    <hr class="div">
-
+  <div class="sec-header"><div class="sec-num">VIII</div><div class="sec-title">Verdict</div><div class="sec-timing">After the call</div></div>
+  <div class="verdict-body">
     <div class="filter-bar">
-      <div class="filter-title">First interview filter — tap to mark</div>
+      <div class="filter-title">Filter criteria — tap to mark</div>
       <div class="filter-chips">
-        <span class="fc" onclick="toggleFc(this)">Applied intentionally</span>
-        <span class="fc" onclick="toggleFc(this)">Named real frustration</span>
-        <span class="fc" onclick="toggleFc(this)">Specific stories</span>
-        <span class="fc" onclick="toggleFc(this)">Clear income floor + goal</span>
-        <span class="fc" onclick="toggleFc(this)">Retained insurance angle</span>
-        <span class="fc" onclick="toggleFc(this)">Handled 2+ objections</span>
-        <span class="fc" onclick="toggleFc(this)">Schedule confirmed</span>
-        <span class="fc" onclick="toggleFc(this)">Excitement 7+</span>
-        <span class="fc" onclick="toggleFc(this)">Raised a real concern</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc1">Applied intentionally</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc2">Named real frustration</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc3">Proved experience — specific</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc4">Clear income floor + goal</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc5">Retained insurance angle</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc6">Held 2+ objections</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc7">Saturday confirmed</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc8">Excitement 7+</span>
+        <span class="fc" onclick="toggleFc(this)" data-key="fc9">Raised a real concern</span>
       </div>
       <div class="filter-hint">Green = met · Red = not met · Tap again to clear</div>
     </div>
-
     <div class="sc-grid" id="sc-grid"></div>
     <div class="signal-box" id="signal-box">Score sections as you go — your recommendation will appear here.</div>
-
-    <hr class="div">
     <div class="notes-grid">
-      <div class="nf"><label>Candidate name</label><input type="text" id="n-name" placeholder="Full name"/></div>
-      <div class="nf"><label>Date</label><input type="text" id="n-date" placeholder="e.g. April 28, 2026"/></div>
-      <div class="nf"><label>Current role</label><input type="text" id="n-role" placeholder="What they're doing now"/></div>
-      <div class="nf"><label>Motivation</label>
-        <select id="n-motivation">
+      <div class="nf"><label>Candidate name</label><input type="text" id="n-name" placeholder="Full name" oninput="scheduleSave()"/></div>
+      <div class="nf"><label>Date</label><input type="text" id="n-date" placeholder="e.g. April 28, 2026" oninput="scheduleSave()"/></div>
+      <div class="nf"><label>Current role</label><input type="text" id="n-role" placeholder="What they're doing now" oninput="scheduleSave()"/></div>
+      <div class="nf"><label>Motivation type</label>
+        <select id="n-motivation" onchange="scheduleSave()">
           <option value="">— Select —</option>
           <option>I Want Growth</option>
           <option>I Want More Money</option>
@@ -557,11 +791,11 @@ b.hl{font-weight:600;color:var(--ink)}
           <option>Mixed / Unclear</option>
         </select>
       </div>
-      <div class="nf"><label>Last year's earnings</label><input type="text" id="n-income-past" placeholder="e.g. $45,000"/></div>
-      <div class="nf"><label>Income goal</label><input type="text" id="n-income-goal" placeholder="e.g. $80K / $100K+"/></div>
-      <div class="nf full"><label>Value prop check + behavioral notes</label><textarea id="n-behavioral" rows="3" placeholder="Did they retain the insurance angle? Story quality, roleplay highlights..."></textarea></div>
-      <div class="nf full"><label>Red flags / additional notes</label><textarea id="n-extra" rows="2" placeholder="Anything worth capturing before you forget..."></textarea></div>
-      <div class="nf"><label>Excitement rating (1–10)</label>
+      <div class="nf"><label>Last year's earnings</label><input type="text" id="n-income-past" placeholder="e.g. $45,000" oninput="scheduleSave()"/></div>
+      <div class="nf"><label>Income goal</label><input type="text" id="n-income-goal" placeholder="e.g. $80K / $100K+" oninput="scheduleSave()"/></div>
+      <div class="nf full"><label>Experience + behavioral notes</label><textarea id="n-behavioral" rows="3" placeholder="Story quality, roleplay highlights, language patterns..." oninput="scheduleSave()"></textarea></div>
+      <div class="nf full"><label>Red flags / additional notes</label><textarea id="n-extra" rows="2" placeholder="Anything worth capturing before you forget..." oninput="scheduleSave()"></textarea></div>
+      <div class="nf"><label>Excitement (1–10)</label>
         <div class="rating-row">
           <button class="rb" onclick="setRating(1)">1</button><button class="rb" onclick="setRating(2)">2</button><button class="rb" onclick="setRating(3)">3</button><button class="rb" onclick="setRating(4)">4</button><button class="rb" onclick="setRating(5)">5</button><button class="rb" onclick="setRating(6)">6</button><button class="rb" onclick="setRating(7)">7</button><button class="rb" onclick="setRating(8)">8</button><button class="rb" onclick="setRating(9)">9</button><button class="rb" onclick="setRating(10)">10</button>
         </div>
@@ -574,8 +808,6 @@ b.hl{font-weight:600;color:var(--ink)}
         </div>
       </div>
     </div>
-
-    <hr class="div">
     <button class="gen-btn" onclick="generateSummary()">Generate Summary →</button>
     <div class="summ-box" id="summ-box"></div>
     <button class="copy-btn" id="copy-btn" onclick="copySummary()">Copy to clipboard</button>
@@ -586,71 +818,93 @@ b.hl{font-weight:600;color:var(--ink)}
   <button class="nav-btn" onclick="prevSection()" id="btn-prev" style="display:none">← Back</button>
   <button class="nav-btn primary" onclick="nextSection()" id="btn-next">Begin →</button>
 </div>
-
 </main>
 </div>
 
 <script>
-const sections=['sec-0','sec-1','sec-2','sec-3','sec-4','sec-5','sec-6','sec-7','sec-8','sec-9'];
+const SK='eds_v3';
+const sections=['sec-0','sec-1','sec-2','sec-3','sec-4','sec-5','sec-6','sec-7','sec-8'];
 const navItems=document.querySelectorAll('.sb-item');
-let current=0;
+let cur=0,saveTimer=null,currentRating=null,currentVerdict=null;
 const checkState={};
-let currentRating=null;
-let currentVerdict=null;
-let cheatVisible=false;
 
 const checkMap=[
-  {key:'intro',label:'Applied with intention — honest'},
-  {key:'history',label:'Specific stories — owns frustration'},
-  {key:'wants',label:'Clear floor + goal — conviction'},
-  {key:'overview',label:'Retained the insurance model'},
-  {key:'behavioral',label:'Instinct, rapport, resilience'},
-  {key:'roleplay',label:'Handled 2+ objections'},
-  {key:'logistics',label:'Schedule confirmed — no conditions'},
-  {key:'pay',label:'Comp reaction confident'},
+  {key:'intro',label:'Present & warm'},
+  {key:'history',label:'Honest motivation'},
+  {key:'experience',label:'Proved it — specific'},
+  {key:'income',label:'Knows number — owns gap'},
+  {key:'roleplay',label:'Held pressure'},
+  {key:'logistics',label:'Saturday confirmed'},
 ];
 
+/* DEFAULT ROLEPLAY ROWS */
+const DEFAULT_RP=[
+  {id:'rp1',q:'<div class="q-tag jolt">Objection 1</div><div class="block block-jolt" contenteditable="true" data-key="rp1-q">"If insurance already covers it — why would I pay extra?"</div>',
+   m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div class="obs-section observe-col"><div class="obs-item">Do they reframe the opportunity or defend the product?</div><div class="obs-item">Tone — confident and warm, or apologetic?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title listen">👂 Listen for</div><div class="obs-section listen-col-inner"><div class="obs-item">Can they simplify the value proposition?</div><div class="obs-item">Do they naturally use analogies?</div><div class="obs-item">Do they understand what's covered vs. what's worth it?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div class="obs-section strong-col"><div class="obs-item">"You're already replacing the roof — this is the one window where upgrading makes financial sense"</div><div class="obs-item">Makes it about the homeowner's outcome, not the product</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div class="obs-section weak-col"><div class="obs-item">Immediately drops the upgrade — "okay, we can just do basic"</div><div class="obs-item">Over-explains product features instead of the opportunity</div></div></div>`,
+   e:`<div class="exit-speech" id="exit-rp1"><div class="exit-header" onclick="toggleExit('exit-rp1')">Exit — folds on this objection</div><div class="exit-body" contenteditable="true" data-key="exit-rp1">"<span class='cn'>___</span>, I want to be honest — this is the most common objection in this role, and it's usually the first thing a homeowner says. If the instinct is to back off when they push back, that's going to be a challenge in the field. I don't want to set you up for something where that's going to cost you."</div></div><div class="exit-hint">Only use if they fold on this AND at least one other objection.</div>`},
+
+  {id:'rp2',q:'<div class="q-tag ask">Pitch challenge</div><div class="block block-ask" contenteditable="true" data-key="rp2-q">"Let\'s say I\'m the homeowner — pitch me in 30 seconds."</div>',
+   m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div class="obs-section observe-col"><div class="obs-item">Do they freeze, or do they go for it immediately?</div><div class="obs-item">Vocal confidence — do they sound like they believe it?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title listen">👂 Listen for</div><div class="obs-section listen-col-inner"><div class="obs-item">Can they simplify a value proposition under pressure?</div><div class="obs-item">Do they naturally use analogies or confident phrasing?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div class="obs-section strong-col"><div class="obs-item">Crisp, clear, homeowner-focused — "your insurance is already covering the replacement. The only question is what version of the roof you end up with."</div><div class="obs-item">Stops at 30 seconds — respects the constraint</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div class="obs-section weak-col"><div class="obs-item">Rambles past 30 seconds — can't edit themselves</div><div class="obs-item">Talks about the company, not the homeowner's outcome</div></div></div>`,
+   e:`<div class="exit-empty">—</div>`},
+
+  {id:'rp3',q:'<div class="q-tag ask">Behavioral story</div><div class="block block-ask" contenteditable="true" data-key="rp3-q">"Give me an example of a time you had to persuade someone who was unsure about spending extra money. Walk me through it."</div>',
+   m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div class="obs-section observe-col"><div class="obs-item">Do they have a story ready or are they searching?</div><div class="obs-item">Do they own the outcome — or did it just "work out"?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title listen">👂 Listen for</div><div class="obs-section listen-col-inner"><div class="obs-item">Storytelling skill — specific details, not summaries</div><div class="obs-item">Calm confidence under resistance</div><div class="obs-item">Can they walk you through their thought process?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div class="obs-section strong-col"><div class="obs-item">Names the person, the hesitation, and exactly what they said to turn it</div><div class="obs-item">Can tell you what the person said right before they agreed</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div class="obs-section weak-col"><div class="obs-item">Vague story — "I kind of convinced them eventually"</div><div class="obs-item">Can't name what they actually said</div></div></div>`,
+   e:`<div class="exit-empty">—</div>`},
+
+  {id:'rp4',q:'<div class="q-tag jolt">Objection 2</div><div class="block block-jolt" contenteditable="true" data-key="rp4-q">"I need to talk to my spouse first."</div>',
+   m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div class="obs-section observe-col"><div class="obs-item">Do they respect it or try to close anyway?</div><div class="obs-item">Do they leave with a next step or just say "okay"?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title listen">👂 Listen for</div><div class="obs-section listen-col-inner"><div class="obs-item">Objection handling skill</div><div class="obs-item">Emotional intelligence — confidence without being pushy</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div class="obs-section strong-col"><div class="obs-item">"Absolutely — can we loop them in right now, even a quick call?" or sets a specific time when both are available</div><div class="obs-item">Keeps momentum without forcing a decision</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div class="obs-section weak-col"><div class="obs-item">"Okay sure, just let me know" — deal dies, they don't know it</div><div class="obs-item">Pushes to close anyway — creates resentment</div></div></div>`,
+   e:`<div class="exit-empty">—</div>`},
+
+  {id:'rp5',q:'<div class="q-tag ask">Trust question</div><div class="block block-ask" contenteditable="true" data-key="rp5-q">"How do you build trust with someone who doesn\'t know you — especially in person?"</div>',
+   m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div class="obs-section observe-col"><div class="obs-item">Are they self-aware about their own presence and impact?</div><div class="obs-item">Is their answer generic or specific to how they actually operate?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title listen">👂 Listen for</div><div class="obs-section listen-col-inner"><div class="obs-item">Awareness of body language, tone, pacing</div><div class="obs-item">Can they make people comfortable quickly?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div class="obs-section strong-col"><div class="obs-item">Specific and self-aware: "I slow down when they seem hesitant, I mirror their pace"</div><div class="obs-item">Mentions listening more than talking</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div class="obs-section weak-col"><div class="obs-item">"I'm just naturally friendly" — no real awareness</div><div class="obs-item">Generic: "just be yourself and be honest"</div></div></div>`,
+   e:`<div class="exit-empty">—</div>`},
+
+  {id:'rp6',q:'<div class="q-tag ask">Self-awareness</div><div class="block block-ask" contenteditable="true" data-key="rp6-q">"This is not a high-pressure sales environment. How do you balance being persuasive without sounding pushy?"</div>',
+   m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div class="obs-section observe-col"><div class="obs-item">Does their answer match how they've been showing up on this call?</div><div class="obs-item">Are they self-aware about their own natural tone?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title listen">👂 Listen for</div><div class="obs-section listen-col-inner"><div class="obs-item">Self-awareness about their own style</div><div class="obs-item">Do they describe leading vs. pushing?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div class="obs-section strong-col"><div class="obs-item">"I focus on asking questions — when they feel heard, they don't feel sold to"</div><div class="obs-item">Talks about guiding vs. convincing</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div class="obs-section weak-col"><div class="obs-item">Contradicts how they've been showing up all call</div><div class="obs-item">Vague: "I just read the room" with no real substance</div></div></div>`,
+   e:`<div class="exit-empty">—</div>`},
+
+  {id:'rp7',q:'<div class="q-tag jolt">Objection 3 — Shutdown</div><div class="block block-jolt" contenteditable="true" data-key="rp7-q">"I\'m going to sell the house — I don\'t want anything to do with this anymore. Not interested."</div>',
+   m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div class="obs-section observe-col"><div class="obs-item">Do they fold immediately or stay composed?</div><div class="obs-item">Do they know when to push back vs. when to let go gracefully?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title listen">👂 Listen for</div><div class="obs-section listen-col-inner"><div class="obs-item">Emotional resilience — do they get flustered?</div><div class="obs-item">Do they find the angle or just accept the no?</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div class="obs-section strong-col"><div class="obs-item">"Totally understand — actually if you're selling, a premium roof is a selling point buyers notice. It could increase what you walk away with. Is it worth looking at for just a minute?"</div><div class="obs-item">Stays warm — no desperation</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title average">→ Average</div><div class="obs-section average-col"><div class="obs-item">Tries to re-engage but awkwardly — doesn't find the right angle</div></div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div class="obs-section weak-col"><div class="obs-item">"Oh okay, totally understand" — accepts the shutdown immediately</div><div class="obs-item">Gets noticeably flustered or apologetic</div></div></div>`,
+   e:`<div class="exit-empty">—</div>`},
+];
+
+/* ── NAMES ── */
 function getName(){return document.getElementById('input-candidate').value.trim()||'___';}
 function getRecruiter(){return document.getElementById('input-recruiter').value.trim()||'___';}
-
 function updateNames(){
   const cn=getName(),rn=getRecruiter();
-  document.querySelectorAll('.cn').forEach(el=>{if(!el.isContentEditable||!el.dataset.edited)el.textContent=cn;});
-  document.querySelectorAll('.rn').forEach(el=>{if(!el.isContentEditable||!el.dataset.edited)el.textContent=rn;});
+  document.querySelectorAll('.cn').forEach(el=>{el.textContent=cn;});
+  document.querySelectorAll('.rn').forEach(el=>{el.textContent=rn;});
 }
 
+/* ── NAV ── */
 function goTo(idx){
-  document.getElementById(sections[current]).classList.remove('visible');
-  navItems[current].classList.remove('active');
-  current=idx;
-  document.getElementById(sections[current]).classList.add('visible');
-  navItems[current].classList.add('active');
-  document.getElementById('btn-prev').style.display=current===0?'none':'inline-block';
+  document.getElementById(sections[cur]).classList.remove('visible');
+  navItems[cur].classList.remove('active');
+  cur=idx;
+  document.getElementById(sections[cur]).classList.add('visible');
+  navItems[cur].classList.add('active');
+  document.getElementById('btn-prev').style.display=cur===0?'none':'inline-block';
   const nb=document.getElementById('btn-next');
-  nb.textContent=current===sections.length-1?'Done':'Next →';
-  nb.className='nav-btn'+(current<sections.length-1?' primary':'');
-  if(current===sections.length-1)refreshScorecard();
+  if(cur===sections.length-1){nb.textContent='Done';nb.className='nav-btn';}
+  else{nb.textContent=cur===0?'Begin →':'Next →';nb.className='nav-btn primary';}
+  if(cur===sections.length-1)refreshScorecard();
   window.scrollTo(0,0);
 }
+function nextSection(){if(cur<sections.length-1)goTo(cur+1);}
+function prevSection(){if(cur>0)goTo(cur-1);}
 
-function nextSection(){if(current<sections.length-1)goTo(current+1);}
-function prevSection(){if(current>0)goTo(current-1);}
+/* ── EXIT ── */
+function toggleExit(id){const el=document.getElementById(id);if(el)el.classList.toggle('open');}
 
-function toggleCheat(){
-  cheatVisible=!cheatVisible;
-  document.getElementById('cheat-panel').classList.toggle('visible',cheatVisible);
-  document.getElementById('cheat-btn-1').classList.toggle('on',cheatVisible);
-  document.getElementById('cheat-btn-1').textContent=cheatVisible?'⚡ Hide Cheat Codes':'⚡ Cheat Codes — strong signals & red flags';
-}
-
+/* ── CHECKS ── */
 function setCheck(btn,key,val){
   const row=btn.closest('.check-row');
   row.querySelectorAll('.check-toggle button').forEach(b=>{b.className='';});
   if(checkState[key]===val){checkState[key]=null;}
   else{checkState[key]=val;btn.className=val;}
-  updateScore();
+  updateScore();scheduleSave();
 }
-
 function updateScore(){
   const total=checkMap.length;
   const passed=checkMap.filter(c=>checkState[c.key]==='pass').length;
@@ -659,9 +913,21 @@ function updateScore(){
   document.getElementById('sidebar-fill').style.width=pct+'%';
 }
 
+/* ── FILTER CHIPS ── */
+function toggleFc(c){
+  if(c.classList.contains('met')){c.classList.remove('met');c.classList.add('fail');}
+  else if(c.classList.contains('fail')){c.classList.remove('fail');}
+  else{c.classList.add('met');}
+  scheduleSave();
+}
+
+/* ── RATING + VERDICT ── */
+function setRating(n){currentRating=n;document.querySelectorAll('.rb').forEach((b,i)=>{b.classList.toggle('sel',i+1===n);});scheduleSave();}
+function setVerdict(v,btn){currentVerdict=v;document.querySelectorAll('.vb').forEach(b=>{b.classList.remove('sel');});btn.classList.add('sel');scheduleSave();}
+
+/* ── SCORECARD ── */
 function refreshScorecard(){
-  const grid=document.getElementById('sc-grid');
-  if(!grid)return;
+  const grid=document.getElementById('sc-grid');if(!grid)return;
   grid.innerHTML='';
   checkMap.forEach(c=>{
     const val=checkState[c.key];
@@ -669,93 +935,283 @@ function refreshScorecard(){
     if(val==='pass'){cls='cv-p';label='Pass';}
     else if(val==='fail'){cls='cv-f';label='No';}
     else if(val==='flag'){cls='cv-g';label='Flag';}
-    const note=document.querySelector('[data-key="'+c.key+'"]');
-    const noteVal=note&&note.value?note.value.substring(0,60):'';
-    const cell=document.createElement('div');
-    cell.className='sc-cell';
+    const noteEl=document.querySelector('textarea[data-key="note-'+c.key+'"]');
+    const noteVal=noteEl&&noteEl.value?noteEl.value.substring(0,55):'';
+    const cell=document.createElement('div');cell.className='sc-cell';
     cell.innerHTML='<div class="sc-cell-label">'+c.label+'</div><div class="sc-cell-val '+cls+'">'+label+'</div>'+(noteVal?'<div class="sc-cell-note">'+noteVal+'</div>':'');
     grid.appendChild(cell);
   });
   const passes=checkMap.filter(c=>checkState[c.key]==='pass').length;
-  const fails=checkMap.filter(c=>checkState[c.key]==='fail').length;
-  const total=checkMap.length;
-  const pct=Math.round((passes/total)*100);
-  const sig=document.getElementById('signal-box');
-  if(!sig)return;
-  if(passes===0&&fails===0){sig.textContent='Score sections as you go — your recommendation will appear here.';sig.style.color='var(--ink3)';return;}
-  if(pct>=75){sig.textContent='✦ Strong Pass — Move to Trial Run. Specific stories, retained the value prop, handled pressure well.';sig.style.color='var(--green)';}
-  else if(pct>=55){sig.textContent='→ Good Pass — Worth advancing. A few soft spots but overall solid.';sig.style.color='var(--blue)';}
-  else if(pct>=35){sig.textContent='⏸ Conditional — Needs a follow-up call before committing to TR.';sig.style.color='var(--amber)';}
-  else{sig.textContent='✕ Decline — Too many weak signals. Not ready for a commission-based field role.';sig.style.color='var(--red)';}
+  const pct=Math.round((passes/checkMap.length)*100);
+  const sig=document.getElementById('signal-box');if(!sig)return;
+  if(passes===0){sig.textContent='Score sections as you go — your recommendation will appear here.';sig.style.color='var(--ink3)';return;}
+  if(pct>=80){sig.textContent='✦ Strong Pass — Move to Trial Run.';sig.style.color='var(--green)';}
+  else if(pct>=55){sig.textContent='→ Good Pass — Worth advancing. A few soft spots.';sig.style.color='var(--blue)';}
+  else if(pct>=35){sig.textContent='⏸ Conditional — Needs follow-up before TR.';sig.style.color='var(--amber)';}
+  else{sig.textContent='✕ Decline — Too many weak signals.';sig.style.color='var(--red)';}
 }
 
-function toggleFc(c){
-  if(c.classList.contains('met')){c.classList.remove('met');c.classList.add('fail');}
-  else if(c.classList.contains('fail')){c.classList.remove('fail');}
-  else{c.classList.add('met');}
+/* ── ROLEPLAY ROWS ── */
+let rpRows=[];
+
+function buildRpRow(data){
+  const row=document.createElement('div');
+  row.className='rp-row';
+  row.dataset.rpId=data.id;
+  row.draggable=true;
+  row.innerHTML=`
+    <div class="drag-handle" title="Drag to reorder">⠿</div>
+    <div class="rp-qcol">${data.q}</div>
+    <div class="rp-mid-col">${data.m}</div>
+    <div class="rp-exit-col">
+      ${data.e}
+      <button class="delete-btn" onclick="deleteRpRow('${data.id}')" title="Delete this question">✕</button>
+    </div>`;
+  addDragListeners(row);
+  /* re-attach contenteditable save */
+  row.querySelectorAll('[contenteditable="true"]').forEach(el=>{
+    el.addEventListener('input',()=>scheduleSave());
+  });
+  return row;
 }
 
-function setRating(n){
-  currentRating=n;
-  document.querySelectorAll('.rb').forEach((b,i)=>{b.classList.toggle('sel',i+1===n);});
+function renderRpRows(){
+  const container=document.getElementById('rp-rows-container');
+  container.innerHTML='';
+  rpRows.forEach(data=>{
+    container.appendChild(buildRpRow(data));
+  });
+  updateNames();
 }
 
-function setVerdict(v,btn){
-  currentVerdict=v;
-  document.querySelectorAll('.vb').forEach(b=>{b.classList.remove('sel');});
-  btn.classList.add('sel');
+function addRpRow(){
+  const id='custom_'+Date.now();
+  const newRow={
+    id:id,
+    q:`<div class="q-tag ask">Custom question</div><div class="block block-ask" contenteditable="true" data-key="${id}-q">Type your question here...</div>`,
+    m:`<div class="obs-section"><div class="obs-title observe">👁 Observe</div><div style="font-size:.78rem;color:var(--ink3);padding:4px 0;">Add your observations here...</div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title strong">✦ Strong</div><div style="font-size:.78rem;color:var(--ink3);padding:4px 0;">Add strong signals here...</div></div><div class="obs-section" style="margin-top:.5rem"><div class="obs-title weak">⚑ Weak</div><div style="font-size:.78rem;color:var(--ink3);padding:4px 0;">Add weak signals here...</div></div>`,
+    e:`<div class="exit-empty">—</div>`
+  };
+  rpRows.push(newRow);
+  renderRpRows();
+  scheduleSave();
+  /* scroll to new row */
+  setTimeout(()=>{const container=document.getElementById('rp-rows-container');const last=container.lastChild;if(last)last.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
 
-function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
+function deleteRpRow(id){
+  if(!confirm('Delete this question?'))return;
+  rpRows=rpRows.filter(r=>r.id!==id);
+  renderRpRows();scheduleSave();
+}
 
+/* ── DRAG & DROP ── */
+let dragSrc=null;
+
+function addDragListeners(row){
+  row.addEventListener('dragstart',e=>{
+    dragSrc=row;
+    row.classList.add('dragging');
+    e.dataTransfer.effectAllowed='move';
+    e.dataTransfer.setData('text/plain',row.dataset.rpId);
+  });
+  row.addEventListener('dragend',()=>{
+    row.classList.remove('dragging');
+    document.querySelectorAll('.rp-row').forEach(r=>r.classList.remove('drag-over'));
+  });
+  row.addEventListener('dragover',e=>{
+    e.preventDefault();e.dataTransfer.dropEffect='move';
+    if(row!==dragSrc){
+      document.querySelectorAll('.rp-row').forEach(r=>r.classList.remove('drag-over'));
+      row.classList.add('drag-over');
+    }
+  });
+  row.addEventListener('drop',e=>{
+    e.preventDefault();
+    if(!dragSrc||dragSrc===row)return;
+    const srcId=dragSrc.dataset.rpId;
+    const tgtId=row.dataset.rpId;
+    const srcIdx=rpRows.findIndex(r=>r.id===srcId);
+    const tgtIdx=rpRows.findIndex(r=>r.id===tgtId);
+    if(srcIdx<0||tgtIdx<0)return;
+    const [moved]=rpRows.splice(srcIdx,1);
+    rpRows.splice(tgtIdx,0,moved);
+    renderRpRows();scheduleSave();
+  });
+}
+
+/* ── SAVE / LOAD ── */
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>doSave(),400);
+}
+
+function doSave(){
+  const data={};
+  /* standard inputs */
+  ['input-recruiter','input-candidate','input-date','input-source',
+   'n-name','n-date','n-role','n-income-past','n-income-goal','n-behavioral','n-extra']
+    .forEach(id=>{const el=document.getElementById(id);if(el)data['input_'+id]=el.value;});
+  const mot=document.getElementById('n-motivation');if(mot)data['input_n-motivation']=mot.value;
+  /* contenteditable blocks with data-key */
+  document.querySelectorAll('[contenteditable="true"][data-key]').forEach(el=>{
+    data['ce_'+el.dataset.key]=el.innerHTML;
+  });
+  /* textarea data-key */
+  document.querySelectorAll('textarea[data-key]').forEach(el=>{
+    data['ta_'+el.dataset.key]=el.value;
+  });
+  /* checks */
+  data['checks']=JSON.stringify(checkState);
+  /* filter chips */
+  const fc={};
+  document.querySelectorAll('.fc[data-key]').forEach(c=>{
+    fc[c.dataset.key]=c.classList.contains('met')?'met':c.classList.contains('fail')?'fail':'';
+  });
+  data['fc']=JSON.stringify(fc);
+  /* rating + verdict */
+  data['rating']=currentRating;
+  data['verdict']=currentVerdict;
+  /* rp row order + content */
+  const rpState=rpRows.map(r=>({
+    id:r.id,
+    isCustom:r.id.startsWith('custom_'),
+  }));
+  /* for custom rows save full html */
+  rpRows.forEach(r=>{
+    if(r.id.startsWith('custom_')){
+      const el=document.querySelector('[data-rp-id="'+r.id+'"]');
+      if(el){
+        data['rp_q_'+r.id]=el.querySelector('.rp-qcol')?el.querySelector('.rp-qcol').innerHTML:'';
+        data['rp_m_'+r.id]=el.querySelector('.rp-mid-col')?el.querySelector('.rp-mid-col').innerHTML:'';
+        data['rp_e_'+r.id]=el.querySelector('.rp-exit-col')?el.querySelector('.rp-exit-col').innerHTML:'';
+      }
+    }
+  });
+  data['rp_order']=JSON.stringify(rpRows.map(r=>r.id));
+  try{localStorage.setItem(SK,JSON.stringify(data));}catch(e){}
+  const ind=document.getElementById('save-indicator');
+  if(ind){ind.textContent='Saved ✓';ind.className='save-indicator saved';
+    setTimeout(()=>{ind.textContent='All edits save automatically to your browser';ind.className='save-indicator';},1500);}
+}
+
+function loadAll(){
+  let data;
+  try{const raw=localStorage.getItem(SK);if(!raw)return false;data=JSON.parse(raw);}catch(e){return false;}
+  /* inputs */
+  ['input-recruiter','input-candidate','input-date','input-source',
+   'n-name','n-date','n-role','n-income-past','n-income-goal','n-behavioral','n-extra']
+    .forEach(id=>{const el=document.getElementById(id);if(el&&data['input_'+id]!==undefined)el.value=data['input_'+id];});
+  const mot=document.getElementById('n-motivation');if(mot&&data['input_n-motivation'])mot.value=data['input_n-motivation'];
+  /* contenteditable */
+  document.querySelectorAll('[contenteditable="true"][data-key]').forEach(el=>{
+    if(data['ce_'+el.dataset.key]!==undefined)el.innerHTML=data['ce_'+el.dataset.key];
+  });
+  /* textarea */
+  document.querySelectorAll('textarea[data-key]').forEach(el=>{
+    if(data['ta_'+el.dataset.key]!==undefined){el.value=data['ta_'+el.dataset.key];autoResize(el);}
+  });
+  /* checks */
+  if(data['checks']){
+    const ch=JSON.parse(data['checks']);Object.assign(checkState,ch);
+    /* re-highlight check buttons */
+    document.querySelectorAll('.check-row').forEach(row=>{
+      const btns=row.querySelectorAll('.check-toggle button');
+      btns.forEach(b=>{
+        const onclk=b.getAttribute('onclick')||'';
+        const m=onclk.match(/'([^']+)','([^']+)'/);
+        if(m&&checkState[m[1]]===m[2])b.className=m[2];
+      });
+    });
+    updateScore();
+  }
+  /* fc */
+  if(data['fc']){
+    const fc=JSON.parse(data['fc']);
+    document.querySelectorAll('.fc[data-key]').forEach(c=>{
+      const v=fc[c.dataset.key];
+      c.classList.toggle('met',v==='met');c.classList.toggle('fail',v==='fail');
+    });
+  }
+  /* rating */
+  if(data['rating']){currentRating=data['rating'];document.querySelectorAll('.rb').forEach((b,i)=>{b.classList.toggle('sel',i+1===currentRating);});}
+  /* verdict */
+  if(data['verdict']){currentVerdict=data['verdict'];document.querySelectorAll('.vb').forEach(b=>{if(b.textContent.includes(currentVerdict))b.classList.add('sel');});}
+  /* rp order */
+  if(data['rp_order']){
+    const order=JSON.parse(data['rp_order']);
+    const newRows=[];
+    order.forEach(id=>{
+      if(id.startsWith('custom_')){
+        newRows.push({
+          id:id,
+          q:data['rp_q_'+id]||'',
+          m:data['rp_m_'+id]||'',
+          e:data['rp_e_'+id]||''
+        });
+      } else {
+        const def=DEFAULT_RP.find(r=>r.id===id);
+        if(def)newRows.push(def);
+      }
+    });
+    if(newRows.length>0)rpRows=newRows;
+  }
+  return true;
+}
+
+/* ── SUMMARY ── */
 function generateSummary(){
-  const recruiter=getRecruiter();
-  const candidate=getName()||document.getElementById('n-name').value||'—';
+  const recruiter=getRecruiter(),candidate=getName()||document.getElementById('n-name').value||'—';
   const date=document.getElementById('input-date').value||document.getElementById('n-date').value||new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  const source=document.getElementById('input-source').value||'—';
   let scoreLines='';
   checkMap.forEach(c=>{
     const val=checkState[c.key];
     const label=val==='pass'?'Pass':val==='fail'?'No':val==='flag'?'Flag':'—';
-    const note=document.querySelector('[data-key="'+c.key+'"]');
-    const noteVal=note&&note.value?note.value.trim():'';
-    scoreLines+='  '+c.label+': '+label+(noteVal?' — '+noteVal:'')+'\n';
+    const noteEl=document.querySelector('textarea[data-key="note-'+c.key+'"]');
+    const note=noteEl&&noteEl.value?noteEl.value.trim():'';
+    scoreLines+='  '+c.label+': '+label+(note?' — '+note:'')+'\n';
   });
   const fcMet=[],fcFail=[];
   document.querySelectorAll('.fc').forEach(c=>{
-    if(c.classList.contains('met'))fcMet.push(c.textContent);
-    else if(c.classList.contains('fail'))fcFail.push(c.textContent);
+    if(c.classList.contains('met'))fcMet.push(c.textContent.trim());
+    else if(c.classList.contains('fail'))fcFail.push(c.textContent.trim());
   });
-  let out='EXTERIOR DESIGN SPECIALIST — CANDIDATE SUMMARY\n';
-  out+='━'.repeat(46)+'\n\n';
-  out+='Interviewer: '+recruiter+'\nCandidate: '+candidate+'\nDate: '+date+'\nSource: '+source+'\n\n';
-  out+='BACKGROUND\n';
-  out+='Current Role: '+(document.getElementById('n-role').value||'—')+'\n';
-  out+='Motivation: '+(document.getElementById('n-motivation').value||'—')+'\n';
-  out+='Last Year Earnings: '+(document.getElementById('n-income-past').value||'—')+'\n';
-  out+='Income Goal: '+(document.getElementById('n-income-goal').value||'—')+'\n\n';
+  let out='EXTERIOR DESIGN SPECIALIST — CANDIDATE SUMMARY\n'+'━'.repeat(46)+'\n\n';
+  out+='Interviewer: '+recruiter+'\nCandidate: '+candidate+'\nDate: '+date+'\nSource: '+(document.getElementById('input-source').value||'—')+'\n\n';
+  out+='BACKGROUND\nCurrent Role: '+(document.getElementById('n-role').value||'—')+'\nMotivation: '+(document.getElementById('n-motivation').value||'—')+'\nLast Year: '+(document.getElementById('n-income-past').value||'—')+'\nIncome Goal: '+(document.getElementById('n-income-goal').value||'—')+'\n\n';
   out+='SECTION SCORES\n'+scoreLines+'\n';
   if(fcMet.length)out+='CRITERIA MET\n'+fcMet.map(x=>'  ✓ '+x).join('\n')+'\n\n';
   if(fcFail.length)out+='CRITERIA NOT MET\n'+fcFail.map(x=>'  ✕ '+x).join('\n')+'\n\n';
-  out+='NOTES\n'+(document.getElementById('n-behavioral').value||'—')+'\n\n';
-  out+='RED FLAGS / ADDITIONAL\n'+(document.getElementById('n-extra').value||'—')+'\n\n';
-  out+='━'.repeat(46)+'\n';
-  out+='EXCITEMENT: '+(currentRating?currentRating+'/10':'—')+'  |  VERDICT: '+(currentVerdict||'—');
-  const box=document.getElementById('summ-box');
-  box.textContent=out;
-  box.style.display='block';
+  out+='NOTES\n'+(document.getElementById('n-behavioral').value||'—')+'\n\nRED FLAGS\n'+(document.getElementById('n-extra').value||'—')+'\n\n';
+  out+='━'.repeat(46)+'\nEXCITEMENT: '+(currentRating?currentRating+'/10':'—')+'  |  VERDICT: '+(currentVerdict||'—');
+  const box=document.getElementById('summ-box');box.textContent=out;box.style.display='block';
   document.getElementById('copy-btn').style.display='inline-block';
 }
-
 function copySummary(){
   navigator.clipboard.writeText(document.getElementById('summ-box').textContent).then(()=>{
-    const btn=document.getElementById('copy-btn');
-    btn.textContent='Copied!';
+    const btn=document.getElementById('copy-btn');btn.textContent='Copied!';
     setTimeout(()=>{btn.textContent='Copy to clipboard';},2000);
   });
 }
 
+/* ── UTILS ── */
+function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
+
+/* ── INIT ── */
+rpRows=[...DEFAULT_RP];
+const loaded=loadAll();
+if(!loaded)rpRows=[...DEFAULT_RP];
+renderRpRows();
+updateNames();
 goTo(0);
+
+/* attach save to all contenteditable */
+document.querySelectorAll('[contenteditable="true"]').forEach(el=>{
+  el.addEventListener('input',()=>scheduleSave());
+});
+/* save on page hide / visibility change */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')doSave();});
+window.addEventListener('beforeunload',()=>doSave());
 </script>
 </body>
 </html>
